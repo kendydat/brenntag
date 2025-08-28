@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(228 45% 27%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(228 45% 27%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(228 45% 27%);
+  --primary: hsl(228 45% 27%);
+  --primary-foreground: hsl(0 0% 98%);
+  --secondary: hsl(220 14% 96%);
+  --secondary-foreground: hsl(228 45% 27%);
+  --muted: hsl(220 14% 96%);
+  --muted-foreground: hsl(220 9% 46%);
+  --accent: hsl(4 100% 63%);
+  --accent-foreground: hsl(0 0% 98%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 98%);
+  --border: hsl(220 13% 91%);
+  --input: hsl(220 13% 91%);
+  --ring: hsl(228 45% 27%);
+  --chart-1: hsl(228 45% 27%);
+  --chart-2: hsl(4 100% 63%);
+  --chart-3: hsl(51 91% 50%);
+  --chart-4: hsl(195 100% 50%);
+  --chart-5: hsl(341 75% 51%);
+  --sidebar: hsl(220 14% 96%);
+  --sidebar-foreground: hsl(228 45% 27%);
+  --sidebar-primary: hsl(228 45% 27%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+  --sidebar-accent: hsl(220 14% 96%);
+  --sidebar-accent-foreground: hsl(228 45% 27%);
+  --sidebar-border: hsl(220 13% 91%);
+  --sidebar-ring: hsl(228 45% 27%);
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius: 0.5rem;
+  --shadow-2xs: 0px 1px 2px 0px hsl(228 45% 27% / 0.05);
+  --shadow-xs: 0px 1px 2px 0px hsl(228 45% 27% / 0.05);
+  --shadow-sm: 0px 1px 3px 0px hsl(228 45% 27% / 0.1), 0px 1px 2px -1px hsl(228 45% 27% / 0.1);
+  --shadow: 0px 1px 3px 0px hsl(228 45% 27% / 0.1), 0px 1px 2px -1px hsl(228 45% 27% / 0.1);
+  --shadow-md: 0px 4px 6px -1px hsl(228 45% 27% / 0.1), 0px 2px 4px -2px hsl(228 45% 27% / 0.1);
+  --shadow-lg: 0px 10px 15px -3px hsl(228 45% 27% / 0.1), 0px 4px 6px -4px hsl(228 45% 27% / 0.1);
+  --shadow-xl: 0px 20px 25px -5px hsl(228 45% 27% / 0.1), 0px 8px 10px -6px hsl(228 45% 27% / 0.1);
+  --shadow-2xl: 0px 25px 50px -12px hsl(228 45% 27% / 0.25);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+.dark {
+  --background: hsl(228 45% 4%);
+  --foreground: hsl(0 0% 95%);
+  --card: hsl(228 45% 6%);
+  --card-foreground: hsl(0 0% 95%);
+  --popover: hsl(228 45% 4%);
+  --popover-foreground: hsl(0 0% 95%);
+  --primary: hsl(4 100% 63%);
+  --primary-foreground: hsl(0 0% 98%);
+  --secondary: hsl(228 45% 12%);
+  --secondary-foreground: hsl(0 0% 95%);
+  --muted: hsl(228 45% 12%);
+  --muted-foreground: hsl(220 9% 65%);
+  --accent: hsl(51 91% 50%);
+  --accent-foreground: hsl(228 45% 4%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 98%);
+  --border: hsl(228 45% 12%);
+  --input: hsl(228 45% 12%);
+  --ring: hsl(4 100% 63%);
+  --chart-1: hsl(4 100% 63%);
+  --chart-2: hsl(51 91% 50%);
+  --chart-3: hsl(195 100% 50%);
+  --chart-4: hsl(341 75% 51%);
+  --chart-5: hsl(120 50% 50%);
+  --sidebar: hsl(228 45% 6%);
+  --sidebar-foreground: hsl(0 0% 95%);
+  --sidebar-primary: hsl(4 100% 63%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+  --sidebar-accent: hsl(228 45% 12%);
+  --sidebar-accent-foreground: hsl(0 0% 95%);
+  --sidebar-border: hsl(228 45% 12%);
+  --sidebar-ring: hsl(4 100% 63%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .hero-gradient {
+    background: linear-gradient(135deg, hsl(228 45% 27%) 0%, hsl(228 45% 30%) 50%, hsl(4 100% 63%) 100%);
+  }
+
+  .glass-effect {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .product-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(46, 58, 89, 0.1), 0 10px 10px -5px rgba(46, 58, 89, 0.04);
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { 
+      opacity: 0; 
+      transform: translateY(30px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+
+  @keyframes scaleIn {
+    from { 
+      opacity: 0; 
+      transform: scale(0.9); 
+    }
+    to { 
+      opacity: 1; 
+      transform: scale(1); 
+    }
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-all duration-200;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/80 focus:ring-2 focus:ring-secondary focus:ring-offset-2 transition-all duration-200;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-accent-foreground hover:bg-accent/90 focus:ring-2 focus:ring-accent focus:ring-offset-2 transition-all duration-200;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors bg-background text-foreground placeholder:text-muted-foreground;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-20 lg:py-24;
+  }
+
+  .container-padding {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(228 45% 27%), hsl(4 100% 63%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-tpc-navy {
+    background-color: hsl(228 45% 27%);
+  }
+
+  .bg-tpc-red {
+    background-color: hsl(4 100% 63%);
+  }
+
+  .bg-tpc-yellow {
+    background-color: hsl(51 91% 50%);
+  }
+
+  .bg-tpc-cyan {
+    background-color: hsl(195 100% 50%);
+  }
+
+  .text-tpc-navy {
+    color: hsl(228 45% 27%);
+  }
+
+  .text-tpc-red {
+    color: hsl(4 100% 63%);
+  }
+
+  .text-tpc-yellow {
+    color: hsl(51 91% 50%);
+  }
+
+  .text-tpc-cyan {
+    color: hsl(195 100% 50%);
+  }
+}

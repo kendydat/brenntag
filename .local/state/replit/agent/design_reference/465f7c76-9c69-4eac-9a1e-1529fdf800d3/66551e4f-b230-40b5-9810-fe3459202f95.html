@@ -1,0 +1,2252 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TPC Chemicals - Professional Chemical Import & Export</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    border: "var(--border)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["Inter", "sans-serif"],
+                }
+            },
+        }
+    };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --background: hsl(0 0% 100%);
+            --foreground: hsl(222 15% 15%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(222 15% 15%);
+            --primary: hsl(228 45% 27%);
+            --primary-foreground: hsl(0 0% 98%);
+            --secondary: hsl(220 14% 96%);
+            --secondary-foreground: hsl(220 9% 46%);
+            --accent: hsl(4 100% 63%);
+            --accent-foreground: hsl(0 0% 98%);
+            --muted: hsl(220 14% 96%);
+            --muted-foreground: hsl(220 9% 46%);
+            --border: hsl(220 13% 91%);
+            --ring: hsl(228 45% 27%);
+            --radius: 0.5rem;
+        }
+
+        .smooth-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .section-hidden {
+            display: none;
+        }
+
+        .section-visible {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-5px);
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, hsl(228 45% 27%) 0%, hsl(4 100% 63%) 100%);
+        }
+
+        .product-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(46, 58, 89, 0.1);
+        }
+
+        .language-switcher {
+            position: relative;
+        }
+
+        .filter-button.active {
+            background: var(--primary);
+            color: var(--primary-foreground);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-sticky {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground font-sans">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 smooth-transition">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFwAAAAoCAYAAABSyM8yAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyJpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMy1jMDExIDY2LjE0NTY2MSwgMjAxMi8wMi8wNi0xNDo1NjoyNyAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENTNiAoV2luZG93cykiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6RkY3ODk0NzJBNEY0MTFFODlFNDhEMThDRkQ2MTIyMjYiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6RkY3ODk0NzNBNEY0MTFFODlFNDhEMThDRkQ2MTIyMjYiPiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFuY2VJRD0ieG1wLmlpZDpGRjc4OTQ3MEE0RjQxMUU4OUU0OEQxOENGRDYxMjIyNiIgc3RSZWY6ZG9jdW1lbnRJRD0ieG1wLmRpZDpGRjc4OTQ3MUE0RjQxMUU4OUU0OEQxOENGRDYxMjIyNiIvPiA8L3JkZjpEZXNjcmlwdGlvbj4gPC9yZGY6UkRGPiA8L3g6eG1wbWV0YT4gPD94cGFja2V0IGVuZD0iciI/PlGn/AAABO5JREFUeNrsWg1IFWcUPddd93VfXdNyy9I1p61pZs5qTTfNjLRpRSBFUBH9I0RQQUQQ/QsR/RuRQUQQ/SNER/RPRP9E9E9E/0T0T0T/RPRPRDeRk/P2vpnZN+/N3Zu5Y+/CgcO8+fPNN9937ne/O6OUJEnykiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkrxf9Hf8f6O/f2A4HA4//CU/SB8hfRQOhz9Lqj/iE+kjpD+T7o9Y/YqJiYnoJD2A9K/cRaS/kP6M9GfSR0j3I/0p6SOk+5P+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9Genfkf6M9GekPyP9Gekkfa/3kT5C+jPSn5H+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9Gekkfa/3kT5C+jPSn5H+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9GekPyP9Gekkfa/3kT5C+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9Gekkfa/3kT5C+jPSn5H+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9GekPyP9GekkP7f3kT5C+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9Gekkfa/3kT5C+jPSn5H+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9GekPyP9Gekkfa/3kT5C+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9Gekkfa/3kT5C+jPSn5H+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9GekPyP9GekkP7fvkT5C+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9Gekkfa/3kT5C+jPSn5H+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9Gf8j/RvpJT20f5D/QvoI6c9If0b6M9Kfkf6M9GekPyP9GekPyP9GekkP7SfkT5C+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9GekkfS8nfYR0d9Kfkf6M9GekPyP9GekPyP9Gekk/7Q/If0b6M9Kfkf6M9GekPyP9Gekkfa/3kT5C+jPSn5H+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9Gekkfa/3kT5C+jPSn5H+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9Gf8j/RvpJT20f5D/QvoI6c9If0b6M9Kfkf6M9Gek9+T/QvoI6c9If0b6M9Kfkf6M9GekPyP9Gekkfa/3kT5C+jPSn5H+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9GekP6P9Gek/+B/InSF9G+jPSn5H+jPRnpD8j/RnpI6Q/I/0Z6c9If0b6M9Kfkf6M9Gekkfa930j/Rnpv/h/yP0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9Gekkfa/3kT5C+jPSn5H+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9GekkfS8nfYR0d9Kfkf6M9GekPyP9GekPyP9Gekn/rf9F+jPSn5H+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9Gekkfa/3kT5C+jPSn5H+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9Af8j/RvpJf0f/D9IfkD6COnPSH9G+jPSn5H+jPRnpI+Q/oz0Z6Q/I/0Z6c9If0b6M9JJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJf6f8K8AAJNM8j0iGGfsAAAAASUVORK5CYII=" alt="TPC Chemicals" class="h-12 w-auto">
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#" onclick="showSection('home')" class="nav-link smooth-transition hover:text-primary font-medium" data-en="Home" data-vi="Trang chủ">Home</a>
+                    <a href="#" onclick="showSection('about')" class="nav-link smooth-transition hover:text-primary font-medium" data-en="About" data-vi="Giới thiệu">About</a>
+                    <a href="#" onclick="showSection('products')" class="nav-link smooth-transition hover:text-primary font-medium" data-en="Products" data-vi="Sản phẩm">Products</a>
+                    <a href="#" onclick="showSection('services')" class="nav-link smooth-transition hover:text-primary font-medium" data-en="Services" data-vi="Dịch vụ">Services</a>
+                    <a href="#" onclick="showSection('recruitment')" class="nav-link smooth-transition hover:text-primary font-medium" data-en="Recruitment" data-vi="Tuyển dụng">Recruitment</a>
+                    <a href="#" onclick="showSection('contact')" class="nav-link smooth-transition hover:text-primary font-medium" data-en="Contact" data-vi="Liên hệ">Contact</a>
+                </div>
+
+                <!-- Language Switcher & Mobile Menu -->
+                <div class="flex items-center space-x-4">
+                    <div class="language-switcher">
+                        <select id="languageSwitcher" class="bg-transparent border border-border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring smooth-transition">
+                            <option value="en">EN</option>
+                            <option value="vi">VI</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-md border border-border hover:bg-muted smooth-transition">
+                        <i class="fas fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div id="mobileMenu" class="lg:hidden hidden mt-4 pb-4 border-t border-border">
+                <div class="flex flex-col space-y-4 pt-4">
+                    <a href="#" onclick="showSection('home')" class="nav-link smooth-transition hover:text-primary font-medium" data-en="Home" data-vi="Trang chủ">Home</a>
+                    <a href="#" onclick="showSection('about')" class="nav-link smooth-transition hover:text-primary font-medium" data-en="About" data-vi="Giới thiệu">About</a>
+                    <a href="#" onclick="showSection('products')" class="nav-link smooth-transition hover:text-primary font-medium" data-en="Products" data-vi="Sản phẩm">Products</a>
+                    <a href="#" onclick="showSection('services')" class="nav-link smooth-transition hover:text-primary font-medium" data-en="Services" data-vi="Dịch vụ">Services</a>
+                    <a href="#" onclick="showSection('recruitment')" class="nav-link smooth-transition hover:text-primary font-medium" data-en="Recruitment" data-vi="Tuyển dụng">Recruitment</a>
+                    <a href="#" onclick="showSection('contact')" class="nav-link smooth-transition hover:text-primary font-medium" data-en="Contact" data-vi="Liên hệ">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-20">
+        <!-- HOME SECTION -->
+        <section id="home" class="section-visible">
+            <!-- Hero Section -->
+            <div class="relative overflow-hidden">
+                <!-- Modern chemical laboratory with scientist working -->
+                <div class="absolute inset-0 bg-gradient-to-r from-primary/90 to-accent/80"></div>
+                <div style="background-image: url('https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080'); background-size: cover; background-position: center;" class="relative py-32 lg:py-48">
+                    <div class="container mx-auto px-6">
+                        <div class="max-w-4xl">
+                            <h1 class="text-5xl lg:text-7xl font-bold text-white mb-6 leading-tight" data-en="Professional Chemical Solutions for Your Business" data-vi="Giải Pháp Hóa Chất Chuyên Nghiệp Cho Doanh Nghiệp">Professional Chemical Solutions for Your Business</h1>
+                            <p class="text-xl lg:text-2xl text-white/90 mb-8 leading-relaxed" data-en="TPC Chemicals - Your trusted partner in chemical import and export with over 15 years of industry expertise" data-vi="TPC Chemicals - Đối tác tin cậy trong lĩnh vực xuất nhập khẩu hóa chất với hơn 15 năm kinh nghiệm">TPC Chemicals - Your trusted partner in chemical import and export with over 15 years of industry expertise</p>
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <button onclick="showSection('products')" class="bg-white text-primary px-8 py-4 rounded-lg font-semibold text-lg hover:bg-secondary smooth-transition shadow-lg hover-lift" data-en="Explore Products" data-vi="Khám phá sản phẩm">Explore Products</button>
+                                <button onclick="showSection('contact')" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-primary smooth-transition hover-lift" data-en="Get Quote" data-vi="Báo giá">Get Quote</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <section class="py-20 bg-background">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl lg:text-5xl font-bold text-foreground mb-6" data-en="Why Choose TPC Chemicals?" data-vi="Tại sao chọn TPC Chemicals?">Why Choose TPC Chemicals?</h2>
+                        <p class="text-xl text-muted-foreground max-w-3xl mx-auto" data-en="We provide comprehensive chemical solutions with quality assurance and professional service" data-vi="Chúng tôi cung cấp giải pháp hóa chất toàn diện với đảm bảo chất lượng và dịch vụ chuyên nghiệp">We provide comprehensive chemical solutions with quality assurance and professional service</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div class="group text-center p-8 bg-card rounded-xl border border-border hover:border-primary smooth-transition hover-lift">
+                            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-primary group-hover:text-white smooth-transition">
+                                <i class="fas fa-flask text-2xl text-primary group-hover:text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-4" data-en="Quality Assurance" data-vi="Đảm bảo chất lượng">Quality Assurance</h3>
+                            <p class="text-muted-foreground" data-en="ISO certified products with comprehensive testing" data-vi="Sản phẩm được chứng nhận ISO với kiểm tra toàn diện">ISO certified products with comprehensive testing</p>
+                        </div>
+
+                        <div class="group text-center p-8 bg-card rounded-xl border border-border hover:border-primary smooth-transition hover-lift">
+                            <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-accent group-hover:text-white smooth-transition">
+                                <i class="fas fa-shipping-fast text-2xl text-accent group-hover:text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-4" data-en="Global Logistics" data-vi="Logistics toàn cầu">Global Logistics</h3>
+                            <p class="text-muted-foreground" data-en="Worldwide shipping with secure packaging" data-vi="Vận chuyển toàn cầu với đóng gói an toàn">Worldwide shipping with secure packaging</p>
+                        </div>
+
+                        <div class="group text-center p-8 bg-card rounded-xl border border-border hover:border-primary smooth-transition hover-lift">
+                            <div class="w-16 h-16 bg-yellow-500/10 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-yellow-500 group-hover:text-white smooth-transition">
+                                <i class="fas fa-headset text-2xl text-yellow-600 group-hover:text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-4" data-en="24/7 Support" data-vi="Hỗ trợ 24/7">24/7 Support</h3>
+                            <p class="text-muted-foreground" data-en="Round-the-clock technical assistance" data-vi="Hỗ trợ kỹ thuật 24/7">Round-the-clock technical assistance</p>
+                        </div>
+
+                        <div class="group text-center p-8 bg-card rounded-xl border border-border hover:border-primary smooth-transition hover-lift">
+                            <div class="w-16 h-16 bg-cyan-500/10 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-cyan-500 group-hover:text-white smooth-transition">
+                                <i class="fas fa-award text-2xl text-cyan-600 group-hover:text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-4" data-en="15+ Years Experience" data-vi="15+ năm kinh nghiệm">15+ Years Experience</h3>
+                            <p class="text-muted-foreground" data-en="Industry expertise and proven track record" data-vi="Chuyên môn ngành và thành tích đã được chứng minh">Industry expertise and proven track record</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Product Categories Preview -->
+            <section class="py-20 bg-secondary">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl lg:text-5xl font-bold text-foreground mb-6" data-en="Our Product Categories" data-vi="Danh mục sản phẩm">Our Product Categories</h2>
+                        <p class="text-xl text-muted-foreground max-w-3xl mx-auto" data-en="Comprehensive range of industrial and specialty chemicals" data-vi="Đa dạng hóa chất công nghiệp và chuyên dụng">Comprehensive range of industrial and specialty chemicals</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Industrial chemicals with factory background -->
+                        <div class="group relative overflow-hidden rounded-xl bg-card border border-border hover:border-primary smooth-transition hover-lift">
+                            <div style="background-image: url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600'); background-size: cover; background-position: center;" class="h-64 relative">
+                                <div class="absolute inset-0 bg-primary/70 group-hover:bg-primary/50 smooth-transition"></div>
+                                <div class="absolute bottom-6 left-6 right-6">
+                                    <h3 class="text-2xl font-bold text-white mb-2" data-en="Industrial Chemicals" data-vi="Hóa chất công nghiệp">Industrial Chemicals</h3>
+                                    <p class="text-white/90" data-en="Solvents, acids, and base chemicals" data-vi="Dung môi, axit và hóa chất cơ bản">Solvents, acids, and base chemicals</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Laboratory chemicals with scientist working -->
+                        <div class="group relative overflow-hidden rounded-xl bg-card border border-border hover:border-primary smooth-transition hover-lift">
+                            <div style="background-image: url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600'); background-size: cover; background-position: center;" class="h-64 relative">
+                                <div class="absolute inset-0 bg-accent/70 group-hover:bg-accent/50 smooth-transition"></div>
+                                <div class="absolute bottom-6 left-6 right-6">
+                                    <h3 class="text-2xl font-bold text-white mb-2" data-en="Laboratory Reagents" data-vi="Hóa chất phân tích">Laboratory Reagents</h3>
+                                    <p class="text-white/90" data-en="High-purity analytical chemicals" data-vi="Hóa chất phân tích độ tinh khiết cao">High-purity analytical chemicals</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Specialty chemicals with pharmaceutical setting -->
+                        <div class="group relative overflow-hidden rounded-xl bg-card border border-border hover:border-primary smooth-transition hover-lift">
+                            <div style="background-image: url('https://pixabay.com/get/g3378e7d1d9d4af192b18c1b890fefa2b215dc2ea081a904256c24181f1a172df30840d4dfbc2fa18cda9bfbc8f7c9f8cc5b28f9a3f5cce5d32bacd7a83ebef68_1280.jpg'); background-size: cover; background-position: center;" class="h-64 relative">
+                                <div class="absolute inset-0 bg-yellow-600/70 group-hover:bg-yellow-600/50 smooth-transition"></div>
+                                <div class="absolute bottom-6 left-6 right-6">
+                                    <h3 class="text-2xl font-bold text-white mb-2" data-en="Specialty Chemicals" data-vi="Hóa chất chuyên dụng">Specialty Chemicals</h3>
+                                    <p class="text-white/90" data-en="Custom formulations and compounds" data-vi="Công thức và hợp chất tùy chỉnh">Custom formulations and compounds</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-12">
+                        <button onclick="showSection('products')" class="bg-primary text-primary-foreground px-8 py-4 rounded-lg font-semibold text-lg hover:bg-primary/90 smooth-transition shadow-lg hover-lift" data-en="View All Products" data-vi="Xem tất cả sản phẩm">View All Products</button>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="section-hidden">
+            <div class="py-20">
+                <div class="container mx-auto px-6">
+                    <!-- Company Overview -->
+                    <div class="max-w-4xl mx-auto text-center mb-20">
+                        <h1 class="text-5xl lg:text-6xl font-bold text-foreground mb-8" data-en="About TPC Chemicals" data-vi="Về TPC Chemicals">About TPC Chemicals</h1>
+                        <p class="text-xl text-muted-foreground leading-relaxed" data-en="Founded in 2008, TPC Chemicals has been a leading provider of high-quality chemical products and solutions for industries worldwide. Our commitment to excellence and innovation has made us a trusted partner for businesses across various sectors." data-vi="Được thành lập năm 2008, TPC Chemicals là nhà cung cấp hàng đầu các sản phẩm và giải pháp hóa chất chất lượng cao cho các ngành công nghiệp trên toàn thế giới. Cam kết về sự xuất sắc và đổi mới đã làm cho chúng tôi trở thành đối tác đáng tin cậy cho các doanh nghiệp trong nhiều lĩnh vực khác nhau.">Founded in 2008, TPC Chemicals has been a leading provider of high-quality chemical products and solutions for industries worldwide. Our commitment to excellence and innovation has made us a trusted partner for businesses across various sectors.</p>
+                    </div>
+
+                    <!-- Company Stats -->
+                    <div class="grid md:grid-cols-4 gap-8 mb-20">
+                        <div class="text-center p-8 bg-card rounded-xl border border-border">
+                            <div class="text-4xl font-bold text-primary mb-2">15+</div>
+                            <div class="text-muted-foreground" data-en="Years Experience" data-vi="Năm kinh nghiệm">Years Experience</div>
+                        </div>
+                        <div class="text-center p-8 bg-card rounded-xl border border-border">
+                            <div class="text-4xl font-bold text-accent mb-2">500+</div>
+                            <div class="text-muted-foreground" data-en="Products Available" data-vi="Sản phẩm có sẵn">Products Available</div>
+                        </div>
+                        <div class="text-center p-8 bg-card rounded-xl border border-border">
+                            <div class="text-4xl font-bold text-yellow-600 mb-2">50+</div>
+                            <div class="text-muted-foreground" data-en="Countries Served" data-vi="Quốc gia phục vụ">Countries Served</div>
+                        </div>
+                        <div class="text-center p-8 bg-card rounded-xl border border-border">
+                            <div class="text-4xl font-bold text-cyan-600 mb-2">1000+</div>
+                            <div class="text-muted-foreground" data-en="Satisfied Clients" data-vi="Khách hàng hài lòng">Satisfied Clients</div>
+                        </div>
+                    </div>
+
+                    <!-- Mission & Vision -->
+                    <div class="grid lg:grid-cols-2 gap-12 mb-20">
+                        <div class="bg-card p-8 rounded-xl border border-border">
+                            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                                <i class="fas fa-bullseye text-2xl text-primary"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-foreground mb-4" data-en="Our Mission" data-vi="Sứ mệnh">Our Mission</h3>
+                            <p class="text-muted-foreground leading-relaxed" data-en="To provide high-quality chemical products and exceptional service to industries worldwide, while maintaining the highest standards of safety, environmental responsibility, and customer satisfaction." data-vi="Cung cấp các sản phẩm hóa chất chất lượng cao và dịch vụ xuất sắc cho các ngành công nghiệp trên toàn thế giới, đồng thời duy trì các tiêu chuẩn cao nhất về an toàn, trách nhiệm môi trường và sự hài lòng của khách hàng.">To provide high-quality chemical products and exceptional service to industries worldwide, while maintaining the highest standards of safety, environmental responsibility, and customer satisfaction.</p>
+                        </div>
+
+                        <div class="bg-card p-8 rounded-xl border border-border">
+                            <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mb-6">
+                                <i class="fas fa-eye text-2xl text-accent"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-foreground mb-4" data-en="Our Vision" data-vi="Tầm nhìn">Our Vision</h3>
+                            <p class="text-muted-foreground leading-relaxed" data-en="To be the global leader in chemical distribution and innovation, recognized for our commitment to sustainability, technological advancement, and creating value for all stakeholders." data-vi="Trở thành công ty hàng đầu thế giới trong phân phối và đổi mới hóa chất, được công nhận về cam kết phát triển bền vững, tiến bộ công nghệ và tạo ra giá trị cho tất cả các bên liên quan.">To be the global leader in chemical distribution and innovation, recognized for our commitment to sustainability, technological advancement, and creating value for all stakeholders.</p>
+                        </div>
+                    </div>
+
+                    <!-- Team Section -->
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl font-bold text-foreground mb-8" data-en="Our Leadership Team" data-vi="Đội ngũ lãnh đạo">Our Leadership Team</h2>
+                        <p class="text-xl text-muted-foreground max-w-3xl mx-auto" data-en="Meet the experienced professionals driving TPC Chemicals forward" data-vi="Gặp gỡ các chuyên gia giàu kinh nghiệm đang thúc đẩy TPC Chemicals phát triển">Meet the experienced professionals driving TPC Chemicals forward</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <!-- Professional business portrait of CEO -->
+                        <div class="text-center bg-card p-8 rounded-xl border border-border">
+                            <div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" alt="CEO Portrait" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="text-xl font-semibold text-foreground mb-2" data-en="John Smith" data-vi="Nguyễn Văn A">John Smith</h3>
+                            <p class="text-primary font-medium mb-4" data-en="Chief Executive Officer" data-vi="Tổng Giám Đốc">Chief Executive Officer</p>
+                            <p class="text-muted-foreground text-sm" data-en="20+ years in chemical industry leadership" data-vi="Hơn 20 năm lãnh đạo ngành hóa chất">20+ years in chemical industry leadership</p>
+                        </div>
+
+                        <!-- Professional business portrait of CTO -->
+                        <div class="text-center bg-card p-8 rounded-xl border border-border">
+                            <div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden">
+                                <img src="https://pixabay.com/get/g6935b57c1ffccac37335915d2391462515a9b2a88feaf031e0bb4a6b524659ab150323d944159fdada846b18066a99d1f87caf9b2d4e6b44981f3b5cbd23b24a_1280.jpg" alt="CTO Portrait" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="text-xl font-semibold text-foreground mb-2" data-en="Sarah Johnson" data-vi="Trần Thị B">Sarah Johnson</h3>
+                            <p class="text-primary font-medium mb-4" data-en="Chief Technology Officer" data-vi="Giám Đốc Công Nghệ">Chief Technology Officer</p>
+                            <p class="text-muted-foreground text-sm" data-en="PhD in Chemical Engineering, Innovation expert" data-vi="Tiến sĩ Kỹ thuật Hóa học, Chuyên gia đổi mới">PhD in Chemical Engineering, Innovation expert</p>
+                        </div>
+
+                        <!-- Professional business portrait of COO -->
+                        <div class="text-center bg-card p-8 rounded-xl border border-border">
+                            <div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" alt="COO Portrait" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="text-xl font-semibold text-foreground mb-2" data-en="Michael Chen" data-vi="Lê Văn C">Michael Chen</h3>
+                            <p class="text-primary font-medium mb-4" data-en="Chief Operations Officer" data-vi="Giám Đốc Điều Hành">Chief Operations Officer</p>
+                            <p class="text-muted-foreground text-sm" data-en="Global logistics and supply chain expert" data-vi="Chuyên gia logistics và chuỗi cung ứng toàn cầu">Global logistics and supply chain expert</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCTS SECTION -->
+        <section id="products" class="section-hidden">
+            <div class="py-20">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h1 class="text-5xl lg:text-6xl font-bold text-foreground mb-8" data-en="Our Products" data-vi="Sản phẩm của chúng tôi">Our Products</h1>
+                        <p class="text-xl text-muted-foreground max-w-3xl mx-auto" data-en="Comprehensive range of high-quality chemical products for various industries" data-vi="Đa dạng các sản phẩm hóa chất chất lượng cao cho nhiều ngành công nghiệp">Comprehensive range of high-quality chemical products for various industries</p>
+                    </div>
+
+                    <!-- Alphabetical Filter -->
+                    <div class="mb-12">
+                        <h3 class="text-xl font-semibold mb-6 text-center" data-en="Filter by Alphabet" data-vi="Lọc theo bảng chữ cái">Filter by Alphabet</h3>
+                        <div class="flex flex-wrap justify-center gap-2">
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('all')" data-en="All" data-vi="Tất cả">All</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('A')">A</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('B')">B</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('C')">C</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('D')">D</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('E')">E</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('F')">F</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('G')">G</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('H')">H</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('I')">I</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('J')">J</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('K')">K</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('L')">L</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('M')">M</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('N')">N</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('O')">O</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('P')">P</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('Q')">Q</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('R')">R</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('S')">S</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('T')">T</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('U')">U</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('V')">V</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('W')">W</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('X')">X</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('Y')">Y</button>
+                            <button class="filter-button px-4 py-2 rounded-md border border-border hover:bg-primary hover:text-primary-foreground smooth-transition" onclick="filterProducts('Z')">Z</button>
+                        </div>
+                    </div>
+
+                    <!-- Products Grid -->
+                    <div id="productsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                        <!-- Product cards will be dynamically populated -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES SECTION -->
+        <section id="services" class="section-hidden">
+            <div class="py-20">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h1 class="text-5xl lg:text-6xl font-bold text-foreground mb-8" data-en="Our Services" data-vi="Dịch vụ của chúng tôi">Our Services</h1>
+                        <p class="text-xl text-muted-foreground max-w-3xl mx-auto" data-en="Comprehensive chemical solutions and support services for your business needs" data-vi="Giải pháp hóa chất toàn diện và dịch vụ hỗ trợ cho nhu cầu kinh doanh của bạn">Comprehensive chemical solutions and support services for your business needs</p>
+                    </div>
+
+                    <div class="grid lg:grid-cols-2 gap-12 mb-20">
+                        <!-- Import/Export Services -->
+                        <div class="bg-card p-8 rounded-xl border border-border hover:border-primary smooth-transition hover-lift">
+                            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                                <i class="fas fa-globe text-2xl text-primary"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-foreground mb-4" data-en="Import & Export Services" data-vi="Dịch vụ xuất nhập khẩu">Import & Export Services</h3>
+                            <p class="text-muted-foreground mb-6" data-en="Comprehensive global trade solutions with full regulatory compliance and documentation support." data-vi="Giải pháp thương mại toàn cầu toàn diện với tuân thủ đầy đủ các quy định và hỗ trợ tài liệu.">Comprehensive global trade solutions with full regulatory compliance and documentation support.</p>
+                            <ul class="space-y-3 text-muted-foreground">
+                                <li class="flex items-center"><i class="fas fa-check text-primary mr-3"></i><span data-en="Customs clearance assistance" data-vi="Hỗ trợ thông quan hải quan">Customs clearance assistance</span></li>
+                                <li class="flex items-center"><i class="fas fa-check text-primary mr-3"></i><span data-en="Documentation handling" data-vi="Xử lý tài liệu">Documentation handling</span></li>
+                                <li class="flex items-center"><i class="fas fa-check text-primary mr-3"></i><span data-en="Regulatory compliance" data-vi="Tuân thủ quy định">Regulatory compliance</span></li>
+                                <li class="flex items-center"><i class="fas fa-check text-primary mr-3"></i><span data-en="Global shipping networks" data-vi="Mạng lưới vận chuyển toàn cầu">Global shipping networks</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Quality Testing -->
+                        <div class="bg-card p-8 rounded-xl border border-border hover:border-primary smooth-transition hover-lift">
+                            <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mb-6">
+                                <i class="fas fa-microscope text-2xl text-accent"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-foreground mb-4" data-en="Quality Testing & Analysis" data-vi="Kiểm tra & phân tích chất lượng">Quality Testing & Analysis</h3>
+                            <p class="text-muted-foreground mb-6" data-en="State-of-the-art laboratory testing and quality assurance services to ensure product integrity." data-vi="Dịch vụ kiểm tra phòng thí nghiệm và đảm bảo chất lượng hiện đại để đảm bảo tính toàn vẹn của sản phẩm.">State-of-the-art laboratory testing and quality assurance services to ensure product integrity.</p>
+                            <ul class="space-y-3 text-muted-foreground">
+                                <li class="flex items-center"><i class="fas fa-check text-accent mr-3"></i><span data-en="Chemical composition analysis" data-vi="Phân tích thành phần hóa học">Chemical composition analysis</span></li>
+                                <li class="flex items-center"><i class="fas fa-check text-accent mr-3"></i><span data-en="Purity verification" data-vi="Xác minh độ tinh khiết">Purity verification</span></li>
+                                <li class="flex items-center"><i class="fas fa-check text-accent mr-3"></i><span data-en="Contamination testing" data-vi="Kiểm tra ô nhiễm">Contamination testing</span></li>
+                                <li class="flex items-center"><i class="fas fa-check text-accent mr-3"></i><span data-en="Certificate of analysis" data-vi="Chứng chỉ phân tích">Certificate of analysis</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Technical Consulting -->
+                        <div class="bg-card p-8 rounded-xl border border-border hover:border-primary smooth-transition hover-lift">
+                            <div class="w-16 h-16 bg-yellow-500/10 rounded-full flex items-center justify-center mb-6">
+                                <i class="fas fa-cogs text-2xl text-yellow-600"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-foreground mb-4" data-en="Technical Consulting" data-vi="Tư vấn kỹ thuật">Technical Consulting</h3>
+                            <p class="text-muted-foreground mb-6" data-en="Expert technical support and consulting services to optimize your chemical processes and applications." data-vi="Dịch vụ hỗ trợ kỹ thuật chuyên môn và tư vấn để tối ưu hóa quy trình và ứng dụng hóa chất của bạn.">Expert technical support and consulting services to optimize your chemical processes and applications.</p>
+                            <ul class="space-y-3 text-muted-foreground">
+                                <li class="flex items-center"><i class="fas fa-check text-yellow-600 mr-3"></i><span data-en="Process optimization" data-vi="Tối ưu hóa quy trình">Process optimization</span></li>
+                                <li class="flex items-center"><i class="fas fa-check text-yellow-600 mr-3"></i><span data-en="Application development" data-vi="Phát triển ứng dụng">Application development</span></li>
+                                <li class="flex items-center"><i class="fas fa-check text-yellow-600 mr-3"></i><span data-en="Safety assessments" data-vi="Đánh giá an toàn">Safety assessments</span></li>
+                                <li class="flex items-center"><i class="fas fa-check text-yellow-600 mr-3"></i><span data-en="Training programs" data-vi="Chương trình đào tạo">Training programs</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Custom Solutions -->
+                        <div class="bg-card p-8 rounded-xl border border-border hover:border-primary smooth-transition hover-lift">
+                            <div class="w-16 h-16 bg-cyan-500/10 rounded-full flex items-center justify-center mb-6">
+                                <i class="fas fa-puzzle-piece text-2xl text-cyan-600"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-foreground mb-4" data-en="Custom Chemical Solutions" data-vi="Giải pháp hóa chất tùy chỉnh">Custom Chemical Solutions</h3>
+                            <p class="text-muted-foreground mb-6" data-en="Tailored chemical formulations and solutions designed specifically for your unique requirements." data-vi="Công thức hóa chất và giải pháp được thiết kế riêng cho yêu cầu độc đáo của bạn.">Tailored chemical formulations and solutions designed specifically for your unique requirements.</p>
+                            <ul class="space-y-3 text-muted-foreground">
+                                <li class="flex items-center"><i class="fas fa-check text-cyan-600 mr-3"></i><span data-en="Custom formulations" data-vi="Công thức tùy chỉnh">Custom formulations</span></li>
+                                <li class="flex items-center"><i class="fas fa-check text-cyan-600 mr-3"></i><span data-en="Private labeling" data-vi="Gắn nhãn riêng">Private labeling</span></li>
+                                <li class="flex items-center"><i class="fas fa-check text-cyan-600 mr-3"></i><span data-en="Specialty compounds" data-vi="Hợp chất chuyên dụng">Specialty compounds</span></li>
+                                <li class="flex items-center"><i class="fas fa-check text-cyan-600 mr-3"></i><span data-en="Batch manufacturing" data-vi="Sản xuất theo lô">Batch manufacturing</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Service Process -->
+                    <div class="bg-secondary rounded-2xl p-12">
+                        <div class="text-center mb-12">
+                            <h2 class="text-4xl font-bold text-foreground mb-6" data-en="Our Service Process" data-vi="Quy trình dịch vụ">Our Service Process</h2>
+                            <p class="text-xl text-muted-foreground" data-en="Simple, efficient steps to get you the chemical solutions you need" data-vi="Các bước đơn giản, hiệu quả để cung cấp cho bạn các giải pháp hóa chất bạn cần">Simple, efficient steps to get you the chemical solutions you need</p>
+                        </div>
+
+                        <div class="grid md:grid-cols-4 gap-8">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl font-bold">1</div>
+                                <h4 class="text-lg font-semibold text-foreground mb-2" data-en="Consultation" data-vi="Tư vấn">Consultation</h4>
+                                <p class="text-muted-foreground text-sm" data-en="Understand your requirements" data-vi="Hiểu yêu cầu của bạn">Understand your requirements</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl font-bold">2</div>
+                                <h4 class="text-lg font-semibold text-foreground mb-2" data-en="Solution Design" data-vi="Thiết kế giải pháp">Solution Design</h4>
+                                <p class="text-muted-foreground text-sm" data-en="Develop tailored solutions" data-vi="Phát triển giải pháp phù hợp">Develop tailored solutions</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-yellow-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl font-bold">3</div>
+                                <h4 class="text-lg font-semibold text-foreground mb-2" data-en="Implementation" data-vi="Triển khai">Implementation</h4>
+                                <p class="text-muted-foreground text-sm" data-en="Execute the solution" data-vi="Thực hiện giải pháp">Execute the solution</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-cyan-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl font-bold">4</div>
+                                <h4 class="text-lg font-semibold text-foreground mb-2" data-en="Ongoing Support" data-vi="Hỗ trợ liên tục">Ongoing Support</h4>
+                                <p class="text-muted-foreground text-sm" data-en="Continuous assistance" data-vi="Hỗ trợ liên tục">Continuous assistance</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECRUITMENT SECTION -->
+        <section id="recruitment" class="section-hidden">
+            <div class="py-20">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h1 class="text-5xl lg:text-6xl font-bold text-foreground mb-8" data-en="Join Our Team" data-vi="Tham gia đội ngũ">Join Our Team</h1>
+                        <p class="text-xl text-muted-foreground max-w-3xl mx-auto" data-en="Build your career with TPC Chemicals and be part of our innovative team shaping the future of chemical solutions" data-vi="Xây dựng sự nghiệp với TPC Chemicals và trở thành một phần của đội ngũ sáng tạo định hình tương lai của các giải pháp hóa chất">Build your career with TPC Chemicals and be part of our innovative team shaping the future of chemical solutions</p>
+                    </div>
+
+                    <!-- Why Work With Us -->
+                    <div class="mb-20">
+                        <h2 class="text-4xl font-bold text-center text-foreground mb-12" data-en="Why Work With Us?" data-vi="Tại sao làm việc với chúng tôi?">Why Work With Us?</h2>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                            <div class="text-center p-6 bg-card rounded-xl border border-border">
+                                <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-chart-line text-2xl text-primary"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold text-foreground mb-3" data-en="Career Growth" data-vi="Phát triển nghề nghiệp">Career Growth</h3>
+                                <p class="text-muted-foreground text-sm" data-en="Clear advancement paths and professional development" data-vi="Con đường thăng tiến rõ ràng và phát triển chuyên môn">Clear advancement paths and professional development</p>
+                            </div>
+
+                            <div class="text-center p-6 bg-card rounded-xl border border-border">
+                                <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-users text-2xl text-accent"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold text-foreground mb-3" data-en="Great Team" data-vi="Đội ngũ tuyệt vời">Great Team</h3>
+                                <p class="text-muted-foreground text-sm" data-en="Collaborative and supportive work environment" data-vi="Môi trường làm việc hợp tác và hỗ trợ">Collaborative and supportive work environment</p>
+                            </div>
+
+                            <div class="text-center p-6 bg-card rounded-xl border border-border">
+                                <div class="w-16 h-16 bg-yellow-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-lightbulb text-2xl text-yellow-600"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold text-foreground mb-3" data-en="Innovation" data-vi="Sáng tạo">Innovation</h3>
+                                <p class="text-muted-foreground text-sm" data-en="Work on cutting-edge chemical technologies" data-vi="Làm việc với công nghệ hóa chất tiên tiến">Work on cutting-edge chemical technologies</p>
+                            </div>
+
+                            <div class="text-center p-6 bg-card rounded-xl border border-border">
+                                <div class="w-16 h-16 bg-cyan-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-heart text-2xl text-cyan-600"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold text-foreground mb-3" data-en="Work-Life Balance" data-vi="Cân bằng cuộc sống">Work-Life Balance</h3>
+                                <p class="text-muted-foreground text-sm" data-en="Flexible schedules and comprehensive benefits" data-vi="Lịch trình linh hoạt và quyền lợi toàn diện">Flexible schedules and comprehensive benefits</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Current Openings -->
+                    <div class="mb-20">
+                        <h2 class="text-4xl font-bold text-center text-foreground mb-12" data-en="Current Openings" data-vi="Vị trí đang tuyển">Current Openings</h2>
+                        <div class="space-y-6">
+                            <!-- Job 1 -->
+                            <div class="bg-card p-8 rounded-xl border border-border hover:border-primary smooth-transition">
+                                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                                    <div class="flex-1">
+                                        <div class="flex flex-wrap items-center gap-4 mb-4">
+                                            <h3 class="text-2xl font-semibold text-foreground" data-en="Chemical Engineer" data-vi="Kỹ sư Hóa học">Chemical Engineer</h3>
+                                            <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium" data-en="Full-time" data-vi="Toàn thời gian">Full-time</span>
+                                            <span class="bg-accent/10 text-accent px-3 py-1 rounded-full text-sm font-medium" data-en="Ho Chi Minh City" data-vi="TP. Hồ Chí Minh">Ho Chi Minh City</span>
+                                        </div>
+                                        <p class="text-muted-foreground mb-4" data-en="Join our R&D team to develop innovative chemical processes and optimize production efficiency." data-vi="Tham gia đội ngũ R&D để phát triển quy trình hóa học sáng tạo và tối ưu hóa hiệu quả sản xuất.">Join our R&D team to develop innovative chemical processes and optimize production efficiency.</p>
+                                        <div class="flex flex-wrap gap-2 mb-4">
+                                            <span class="bg-muted text-muted-foreground px-2 py-1 rounded text-sm" data-en="Chemical Engineering" data-vi="Kỹ thuật Hóa học">Chemical Engineering</span>
+                                            <span class="bg-muted text-muted-foreground px-2 py-1 rounded text-sm" data-en="Process Design" data-vi="Thiết kế quy trình">Process Design</span>
+                                            <span class="bg-muted text-muted-foreground px-2 py-1 rounded text-sm" data-en="R&D" data-vi="R&D">R&D</span>
+                                        </div>
+                                    </div>
+                                    <div class="lg:ml-6">
+                                        <button onclick="applyForJob('Chemical Engineer')" class="bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:bg-primary/90 smooth-transition" data-en="Apply Now" data-vi="Ứng tuyển ngay">Apply Now</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Job 2 -->
+                            <div class="bg-card p-8 rounded-xl border border-border hover:border-primary smooth-transition">
+                                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                                    <div class="flex-1">
+                                        <div class="flex flex-wrap items-center gap-4 mb-4">
+                                            <h3 class="text-2xl font-semibold text-foreground" data-en="Sales Representative" data-vi="Nhân viên Kinh doanh">Sales Representative</h3>
+                                            <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium" data-en="Full-time" data-vi="Toàn thời gian">Full-time</span>
+                                            <span class="bg-accent/10 text-accent px-3 py-1 rounded-full text-sm font-medium" data-en="Hanoi" data-vi="Hà Nội">Hanoi</span>
+                                        </div>
+                                        <p class="text-muted-foreground mb-4" data-en="Expand our market reach by building relationships with clients and identifying new business opportunities." data-vi="Mở rộng phạm vi thị trường bằng cách xây dựng mối quan hệ với khách hàng và xác định cơ hội kinh doanh mới.">Expand our market reach by building relationships with clients and identifying new business opportunities.</p>
+                                        <div class="flex flex-wrap gap-2 mb-4">
+                                            <span class="bg-muted text-muted-foreground px-2 py-1 rounded text-sm" data-en="Sales" data-vi="Bán hàng">Sales</span>
+                                            <span class="bg-muted text-muted-foreground px-2 py-1 rounded text-sm" data-en="Client Relations" data-vi="Quan hệ khách hàng">Client Relations</span>
+                                            <span class="bg-muted text-muted-foreground px-2 py-1 rounded text-sm" data-en="Business Development" data-vi="Phát triển kinh doanh">Business Development</span>
+                                        </div>
+                                    </div>
+                                    <div class="lg:ml-6">
+                                        <button onclick="applyForJob('Sales Representative')" class="bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:bg-primary/90 smooth-transition" data-en="Apply Now" data-vi="Ứng tuyển ngay">Apply Now</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Job 3 -->
+                            <div class="bg-card p-8 rounded-xl border border-border hover:border-primary smooth-transition">
+                                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                                    <div class="flex-1">
+                                        <div class="flex flex-wrap items-center gap-4 mb-4">
+                                            <h3 class="text-2xl font-semibold text-foreground" data-en="Quality Control Analyst" data-vi="Chuyên viên Kiểm soát Chất lượng">Quality Control Analyst</h3>
+                                            <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium" data-en="Full-time" data-vi="Toàn thời gian">Full-time</span>
+                                            <span class="bg-accent/10 text-accent px-3 py-1 rounded-full text-sm font-medium" data-en="Da Nang" data-vi="Đà Nẵng">Da Nang</span>
+                                        </div>
+                                        <p class="text-muted-foreground mb-4" data-en="Ensure product quality through rigorous testing and analysis using advanced laboratory equipment." data-vi="Đảm bảo chất lượng sản phẩm thông qua kiểm tra và phân tích nghiêm ngặt sử dụng thiết bị phòng thí nghiệm tiên tiến.">Ensure product quality through rigorous testing and analysis using advanced laboratory equipment.</p>
+                                        <div class="flex flex-wrap gap-2 mb-4">
+                                            <span class="bg-muted text-muted-foreground px-2 py-1 rounded text-sm" data-en="Quality Control" data-vi="Kiểm soát chất lượng">Quality Control</span>
+                                            <span class="bg-muted text-muted-foreground px-2 py-1 rounded text-sm" data-en="Laboratory Testing" data-vi="Kiểm tra phòng thí nghiệm">Laboratory Testing</span>
+                                            <span class="bg-muted text-muted-foreground px-2 py-1 rounded text-sm" data-en="Data Analysis" data-vi="Phân tích dữ liệu">Data Analysis</span>
+                                        </div>
+                                    </div>
+                                    <div class="lg:ml-6">
+                                        <button onclick="applyForJob('Quality Control Analyst')" class="bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:bg-primary/90 smooth-transition" data-en="Apply Now" data-vi="Ứng tuyển ngay">Apply Now</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Application Process -->
+                    <div class="bg-secondary rounded-2xl p-12">
+                        <div class="text-center mb-12">
+                            <h2 class="text-4xl font-bold text-foreground mb-6" data-en="Application Process" data-vi="Quy trình ứng tuyển">Application Process</h2>
+                            <p class="text-xl text-muted-foreground" data-en="Simple steps to join our team" data-vi="Các bước đơn giản để tham gia đội ngũ">Simple steps to join our team</p>
+                        </div>
+
+                        <div class="grid md:grid-cols-4 gap-8">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl font-bold">1</div>
+                                <h4 class="text-lg font-semibold text-foreground mb-2" data-en="Apply Online" data-vi="Ứng tuyển trực tuyến">Apply Online</h4>
+                                <p class="text-muted-foreground text-sm" data-en="Submit your application" data-vi="Nộp đơn ứng tuyển">Submit your application</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl font-bold">2</div>
+                                <h4 class="text-lg font-semibold text-foreground mb-2" data-en="Initial Review" data-vi="Xem xét sơ bộ">Initial Review</h4>
+                                <p class="text-muted-foreground text-sm" data-en="Resume screening" data-vi="Sàng lọc hồ sơ">Resume screening</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-yellow-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl font-bold">3</div>
+                                <h4 class="text-lg font-semibold text-foreground mb-2" data-en="Interview" data-vi="Phỏng vấn">Interview</h4>
+                                <p class="text-muted-foreground text-sm" data-en="Technical & cultural fit" data-vi="Phù hợp kỹ thuật & văn hóa">Technical & cultural fit</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-cyan-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl font-bold">4</div>
+                                <h4 class="text-lg font-semibold text-foreground mb-2" data-en="Welcome Aboard" data-vi="Chào mừng">Welcome Aboard</h4>
+                                <p class="text-muted-foreground text-sm" data-en="Onboarding & training" data-vi="Định hướng & đào tạo">Onboarding & training</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="section-hidden">
+            <div class="py-20">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h1 class="text-5xl lg:text-6xl font-bold text-foreground mb-8" data-en="Contact Us" data-vi="Liên hệ với chúng tôi">Contact Us</h1>
+                        <p class="text-xl text-muted-foreground max-w-3xl mx-auto" data-en="Get in touch with our team for inquiries, quotes, or technical support" data-vi="Liên hệ với đội ngũ của chúng tôi để được tư vấn, báo giá hoặc hỗ trợ kỹ thuật">Get in touch with our team for inquiries, quotes, or technical support</p>
+                    </div>
+
+                    <div class="grid lg:grid-cols-2 gap-12">
+                        <!-- Contact Information -->
+                        <div>
+                            <h2 class="text-3xl font-bold text-foreground mb-8" data-en="Get In Touch" data-vi="Liên hệ">Get In Touch</h2>
+                            
+                            <div class="space-y-6 mb-8">
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-map-marker-alt text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-foreground mb-2" data-en="Head Office" data-vi="Trụ sở chính">Head Office</h4>
+                                        <p class="text-muted-foreground" data-en="123 Chemical Industrial Park, District 7, Ho Chi Minh City, Vietnam" data-vi="123 Khu Công nghiệp Hóa chất, Quận 7, TP. Hồ Chí Minh, Việt Nam">123 Chemical Industrial Park, District 7, Ho Chi Minh City, Vietnam</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-phone text-accent"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-foreground mb-2" data-en="Phone Numbers" data-vi="Số điện thoại">Phone Numbers</h4>
+                                        <p class="text-muted-foreground">+84 28 1234 5678</p>
+                                        <p class="text-muted-foreground">+84 28 8765 4321</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-12 h-12 bg-yellow-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-envelope text-yellow-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-foreground mb-2" data-en="Email Addresses" data-vi="Địa chỉ email">Email Addresses</h4>
+                                        <p class="text-muted-foreground">info@tpcchemicals.com</p>
+                                        <p class="text-muted-foreground">sales@tpcchemicals.com</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-12 h-12 bg-cyan-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-clock text-cyan-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-foreground mb-2" data-en="Business Hours" data-vi="Giờ làm việc">Business Hours</h4>
+                                        <p class="text-muted-foreground" data-en="Monday - Friday: 8:00 AM - 6:00 PM" data-vi="Thứ 2 - Thứ 6: 8:00 - 18:00">Monday - Friday: 8:00 AM - 6:00 PM</p>
+                                        <p class="text-muted-foreground" data-en="Saturday: 8:00 AM - 12:00 PM" data-vi="Thứ 7: 8:00 - 12:00">Saturday: 8:00 AM - 12:00 PM</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Regional Offices -->
+                            <div class="bg-card p-6 rounded-xl border border-border">
+                                <h3 class="text-xl font-semibold text-foreground mb-4" data-en="Regional Offices" data-vi="Văn phòng khu vực">Regional Offices</h3>
+                                <div class="space-y-4">
+                                    <div>
+                                        <h5 class="font-medium text-foreground" data-en="Hanoi Branch" data-vi="Chi nhánh Hà Nội">Hanoi Branch</h5>
+                                        <p class="text-muted-foreground text-sm" data-en="456 Chemical Street, Cau Giay District, Hanoi" data-vi="456 Phố Hóa chất, Quận Cầu Giấy, Hà Nội">456 Chemical Street, Cau Giay District, Hanoi</p>
+                                        <p class="text-muted-foreground text-sm">+84 24 9876 5432</p>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-medium text-foreground" data-en="Da Nang Branch" data-vi="Chi nhánh Đà Nẵng">Da Nang Branch</h5>
+                                        <p class="text-muted-foreground text-sm" data-en="789 Industrial Road, Hai Chau District, Da Nang" data-vi="789 Đường Công nghiệp, Quận Hải Châu, Đà Nẵng">789 Industrial Road, Hai Chau District, Da Nang</p>
+                                        <p class="text-muted-foreground text-sm">+84 236 5432 1098</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contact Form -->
+                        <div class="bg-card p-8 rounded-xl border border-border">
+                            <h3 class="text-2xl font-bold text-foreground mb-6" data-en="Send us a Message" data-vi="Gửi tin nhắn cho chúng tôi">Send us a Message</h3>
+                            
+                            <form id="contactForm" class="space-y-6">
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="firstName" class="block text-sm font-medium text-foreground mb-2" data-en="First Name *" data-vi="Tên *">First Name *</label>
+                                        <input type="text" id="firstName" name="firstName" required class="w-full px-4 py-3 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-ring bg-background">
+                                    </div>
+                                    <div>
+                                        <label for="lastName" class="block text-sm font-medium text-foreground mb-2" data-en="Last Name *" data-vi="Họ *">Last Name *</label>
+                                        <input type="text" id="lastName" name="lastName" required class="w-full px-4 py-3 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-ring bg-background">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-foreground mb-2" data-en="Email Address *" data-vi="Địa chỉ email *">Email Address *</label>
+                                    <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-ring bg-background">
+                                </div>
+
+                                <div>
+                                    <label for="company" class="block text-sm font-medium text-foreground mb-2" data-en="Company" data-vi="Công ty">Company</label>
+                                    <input type="text" id="company" name="company" class="w-full px-4 py-3 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-ring bg-background">
+                                </div>
+
+                                <div>
+                                    <label for="subject" class="block text-sm font-medium text-foreground mb-2" data-en="Subject *" data-vi="Chủ đề *">Subject *</label>
+                                    <select id="subject" name="subject" required class="w-full px-4 py-3 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-ring bg-background">
+                                        <option value="" data-en="Select a subject" data-vi="Chọn chủ đề">Select a subject</option>
+                                        <option value="general" data-en="General Inquiry" data-vi="Câu hỏi chung">General Inquiry</option>
+                                        <option value="quote" data-en="Request Quote" data-vi="Yêu cầu báo giá">Request Quote</option>
+                                        <option value="technical" data-en="Technical Support" data-vi="Hỗ trợ kỹ thuật">Technical Support</option>
+                                        <option value="partnership" data-en="Partnership" data-vi="Hợp tác">Partnership</option>
+                                        <option value="other" data-en="Other" data-vi="Khác">Other</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="message" class="block text-sm font-medium text-foreground mb-2" data-en="Message *" data-vi="Tin nhắn *">Message *</label>
+                                    <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-ring bg-background resize-none" data-en="Please describe your inquiry in detail..." data-vi="Vui lòng mô tả chi tiết yêu cầu của bạn..." placeholder="Please describe your inquiry in detail..."></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full bg-primary text-primary-foreground py-4 rounded-lg font-semibold text-lg hover:bg-primary/90 smooth-transition" data-en="Send Message" data-vi="Gửi tin nhắn">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-primary-foreground py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <!-- Company Info -->
+                <div>
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFwAAAAoCAYAAABSyM8yAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyJpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMy1jMDExIDY2LjE0NTY2MSwgMjAxMi8wMi8wNi0xNDo1NjoyNyAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENTNiAoV2luZG93cykiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6RkY3ODk0NzJBNEY0MTFFODlFNDhEMThDRkQ2MTIyMjYiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6RkY3ODk0NzNBNEY0MTFFODlFNDhEMThDRkQ2MTIyMjYiPiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFuY2VJRD0ieG1wLmlpZDpGRjc4OTQ3MEE0RjQxMUU4OUU0OEQxOENGRDYxMjIyNiIgc3RSZWY6ZG9jdW1lbnRJRD0ieG1wLmRpZDpGRjc4OTQ3MUE0RjQxMUU4OUU0OEQxOENGRDYxMjIyNiIvPiA8L3JkZjpEZXNjcmlwdGlvbj4gPC9yZGY6UkRGPiA8L3g6eG1wbWV0YT4gPD94cGFja2V0IGVuZD0iciI/PlGn/AAEBO5JREFUeNrsWg1IFWcUPddd93VfXdNyy9I1p61pZs5qTTfNjLRpRSBFUBH9I0RQQUQQ/QsR/RuRQUQQ/SNER/RPRP9E9E9E/0T0T0T/RPRPRDeRk/P2vpnZN+/N3Zu5Y+/CgcO8+fPNN9937ne/O6OUJEnykiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkrxf9Hf8f6O/f2A4HA4//CU/SB8hfRQOhz9Lqj/iE+kjpD+T7o9Y/YqJiYnoJD2A9K/cRaS/kP6M9GfSR0j3I/0p6SOk+5P+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9Gekkfa/3kT5C+jPSn5H+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9GekPyP9Gekkfa/3kT5C+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9GekkfS8nfYR0d9Kfkf6M9GekPyP9GekPyP9Gekkfa/3kT5C+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9Gekkfa/3kT5C+jPSn5H+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9GekPyP9Gekkfa/3kT5C+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9Gekkfa/3kT5C+jPSn5H+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9GekPyP9GekkP7fvkT5C+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9Gekkfa/3kT5C+jPSn5H+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9GekPyP9GekkP7SfkT5C+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9GekkfS8nfYR0d9Kfkf6M9GekPyP9GekPyP9Gekk/7Q/If0b6M9Kfkf6M9GekPyP9Gekkfa/3kT5C+jPSn5H+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9Gekkfa/3kT5C+jPSn5H+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9Gf8j/RvpJT20f5D/QvoI6c9If0b6M9Kfkf6M9Gek9+T/QvoI6c9If0b6M9Kfkf6M9GekPyP9Gekkfa/3kT5C+jPSn5H+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9GekP6P9Gek/+B/InSF9G+jPSn5H+jPRnpD8j/RnpI6Q/I/0Z6c9If0b6M9Kfkf6M9Gekkfa970j/Rnpv/h/yP0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9Gekkfa/3kT5C+jPSn5H+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9GekkfS8nfYR0d9Kfkf6M9GekPyP9GekPyP9Gekn/rf9F+jPSn5H+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9Gekkfa/3kT5C+jPSn5H+jPRnpD8j/Rnpz0h/RvoI6c9If0b6M9Kfkf6M9GekPyP9Af8j/RvpJf0f/D9IfkD6COnPSH9G+jPSn5H+jPRnpI+Q/oz0Z6Q/I/0Z6c9If0b6M9JJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJf6f8K8AAJNM8j0iGGfsAAAAASUVORK5CYII=" alt="TPC Chemicals" class="h-12 w-auto mb-6 brightness-200">
+                    <p class="text-primary-foreground/80 mb-4" data-en="Leading provider of high-quality chemical products and solutions for industries worldwide." data-vi="Nhà cung cấp hàng đầu các sản phẩm và giải pháp hóa chất chất lượng cao cho các ngành công nghiệp trên toàn thế giới.">Leading provider of high-quality chemical products and solutions for industries worldwide.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-primary-foreground/10 rounded-full flex items-center justify-center hover:bg-primary-foreground/20 smooth-transition">
+                            <i class="fab fa-facebook text-lg"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary-foreground/10 rounded-full flex items-center justify-center hover:bg-primary-foreground/20 smooth-transition">
+                            <i class="fab fa-linkedin text-lg"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary-foreground/10 rounded-full flex items-center justify-center hover:bg-primary-foreground/20 smooth-transition">
+                            <i class="fab fa-twitter text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold text-lg mb-6" data-en="Quick Links" data-vi="Liên kết nhanh">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" onclick="showSection('about')" class="text-primary-foreground/80 hover:text-primary-foreground smooth-transition" data-en="About Us" data-vi="Về chúng tôi">About Us</a></li>
+                        <li><a href="#" onclick="showSection('products')" class="text-primary-foreground/80 hover:text-primary-foreground smooth-transition" data-en="Products" data-vi="Sản phẩm">Products</a></li>
+                        <li><a href="#" onclick="showSection('services')" class="text-primary-foreground/80 hover:text-primary-foreground smooth-transition" data-en="Services" data-vi="Dịch vụ">Services</a></li>
+                        <li><a href="#" onclick="showSection('recruitment')" class="text-primary-foreground/80 hover:text-primary-foreground smooth-transition" data-en="Careers" data-vi="Tuyển dụng">Careers</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="font-semibold text-lg mb-6" data-en="Contact Info" data-vi="Thông tin liên hệ">Contact Info</h4>
+                    <ul class="space-y-3">
+                        <li class="text-primary-foreground/80">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span data-en="District 7, Ho Chi Minh City" data-vi="Quận 7, TP. Hồ Chí Minh">District 7, Ho Chi Minh City</span>
+                        </li>
+                        <li class="text-primary-foreground/80">
+                            <i class="fas fa-phone mr-2"></i>
+                            +84 28 1234 5678
+                        </li>
+                        <li class="text-primary-foreground/80">
+                            <i class="fas fa-envelope mr-2"></i>
+                            info@tpcchemicals.com
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="font-semibold text-lg mb-6" data-en="Newsletter" data-vi="Bản tin">Newsletter</h4>
+                    <p class="text-primary-foreground/80 mb-4" data-en="Subscribe to get updates on new products and industry news." data-vi="Đăng ký để nhận cập nhật về sản phẩm mới và tin tức ngành.">Subscribe to get updates on new products and industry news.</p>
+                    <form class="space-y-3">
+                        <input type="email" placeholder="Enter your email" class="w-full px-4 py-3 rounded-lg bg-primary-foreground/10 border border-primary-foreground/20 text-primary-foreground placeholder-primary-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary-foreground/50">
+                        <button type="submit" class="w-full bg-accent text-accent-foreground py-3 rounded-lg font-semibold hover:bg-accent/90 smooth-transition" data-en="Subscribe" data-vi="Đăng ký">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-primary-foreground/20 pt-8 text-center">
+                <p class="text-primary-foreground/60" data-en="© 2024 TPC Chemicals. All rights reserved." data-vi="© 2024 TPC Chemicals. Tất cả các quyền được bảo lưu.">© 2024 TPC Chemicals. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="modal">
+        <div class="bg-card rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto mx-4">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h2 id="productModalTitle" class="text-3xl font-bold text-foreground mb-2">Product Name</h2>
+                        <p id="productModalCategory" class="text-muted-foreground">Category</p>
+                    </div>
+                    <button onclick="closeModal('productModal')" class="w-10 h-10 bg-muted rounded-full flex items-center justify-center hover:bg-muted/80 smooth-transition">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <div>
+                        <div id="productModalImage" class="w-full h-64 bg-muted rounded-lg mb-6 flex items-center justify-center">
+                            <i class="fas fa-flask text-4xl text-muted-foreground"></i>
+                        </div>
+                        
+                        <div class="bg-secondary p-6 rounded-lg">
+                            <h4 class="font-semibold text-foreground mb-4" data-en="Key Features" data-vi="Tính năng chính">Key Features</h4>
+                            <ul id="productModalFeatures" class="space-y-2 text-muted-foreground">
+                                <!-- Features will be populated dynamically -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-foreground mb-3" data-en="Description" data-vi="Mô tả">Description</h4>
+                            <p id="productModalDescription" class="text-muted-foreground leading-relaxed">Product description will appear here...</p>
+                        </div>
+
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-foreground mb-3" data-en="Specifications" data-vi="Thông số kỹ thuật">Specifications</h4>
+                            <div id="productModalSpecs" class="space-y-2">
+                                <!-- Specifications will be populated dynamically -->
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-foreground mb-3" data-en="Applications" data-vi="Ứng dụng">Applications</h4>
+                            <ul id="productModalApps" class="list-disc list-inside space-y-1 text-muted-foreground">
+                                <!-- Applications will be populated dynamically -->
+                            </ul>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <button onclick="requestQuote()" class="flex-1 bg-primary text-primary-foreground py-3 rounded-lg font-semibold hover:bg-primary/90 smooth-transition" data-en="Request Quote" data-vi="Yêu cầu báo giá">Request Quote</button>
+                            <button onclick="contactForTechnicalInfo()" class="flex-1 border border-border text-foreground py-3 rounded-lg font-semibold hover:bg-muted smooth-transition" data-en="Technical Info" data-vi="Thông tin kỹ thuật">Technical Info</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quote Request Modal -->
+    <div id="quoteModal" class="modal">
+        <div class="bg-card rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto mx-4">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <h2 class="text-3xl font-bold text-foreground" data-en="Request Quote" data-vi="Yêu cầu báo giá">Request Quote</h2>
+                    <button onclick="closeModal('quoteModal')" class="w-10 h-10 bg-muted rounded-full flex items-center justify-center hover:bg-muted/80 smooth-transition">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <form id="quoteForm" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="quoteFirstName" class="block text-sm font-medium text-foreground mb-2" data-en="First Name *" data-vi="Tên *">First Name *</label>
+                            <input type="text" id="quoteFirstName" name="firstName" required class="w-full px-4 py-3 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-ring bg-background">
+                        </div>
+                        <div>
+                            <label for="quoteLastName" class="block text-sm font-medium text-foreground mb-2" data-en="Last Name *" data-vi="Họ *">Last Name *</label>
+                            <input type="text" id="quoteLastName" name="lastName" required class="w-full px-4 py-3 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-ring bg-background">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="quoteEmail" class="block text-sm font-medium text-foreground mb-2" data-en="Email Address *" data-vi="Địa chỉ email *">Email Address *</label>
+                        <input type="email" id="quoteEmail" name="email" required class="w-full px-4 py-3 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-ring bg-background">
+                    </div>
+
+                    <div>
+                        <label for="quoteCompany" class="block text-sm font-medium text-foreground mb-2" data-en="Company *" data-vi="Công ty *">Company *</label>
+                        <input type="text" id="quoteCompany" name="company" required class="w-full px-4 py-3 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-ring bg-background">
+                    </div>
+
+                    <div>
+                        <label for="quoteProduct" class="block text-sm font-medium text-foreground mb-2" data-en="Product *" data-vi="Sản phẩm *">Product *</label>
+                        <input type="text" id="quoteProduct" name="product" required class="w-full px-4 py-3 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-ring bg-background" readonly>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="quoteQuantity" class="block text-sm font-medium text-foreground mb-2" data-en="Quantity *" data-vi="Số lượng *">Quantity *</label>
+                            <input type="number" id="quoteQuantity" name="quantity" required class="w-full px-4 py-3 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-ring bg-background">
+                        </div>
+                        <div>
+                            <label for="quoteUnit" class="block text-sm font-medium text-foreground mb-2" data-en="Unit *" data-vi="Đơn vị *">Unit *</label>
+                            <select id="quoteUnit" name="unit" required class="w-full px-4 py-3 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-ring bg-background">
+                                <option value="">Select unit</option>
+                                <option value="kg">Kilograms (kg)</option>
+                                <option value="ton">Tons</option>
+                                <option value="liters">Liters</option>
+                                <option value="gallons">Gallons</option>
+                                <option value="pieces">Pieces</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="quoteDelivery" class="block text-sm font-medium text-foreground mb-2" data-en="Delivery Location" data-vi="Địa điểm giao hàng">Delivery Location</label>
+                        <input type="text" id="quoteDelivery" name="delivery" class="w-full px-4 py-3 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-ring bg-background">
+                    </div>
+
+                    <div>
+                        <label for="quoteRequirements" class="block text-sm font-medium text-foreground mb-2" data-en="Additional Requirements" data-vi="Yêu cầu bổ sung">Additional Requirements</label>
+                        <textarea id="quoteRequirements" name="requirements" rows="4" class="w-full px-4 py-3 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-ring bg-background resize-none" data-en="Please specify any special requirements, certifications needed, or delivery timeline..." data-vi="Vui lòng nêu rõ các yêu cầu đặc biệt, chứng nhận cần thiết hoặc thời gian giao hàng..." placeholder="Please specify any special requirements, certifications needed, or delivery timeline..."></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-primary text-primary-foreground py-4 rounded-lg font-semibold text-lg hover:bg-primary/90 smooth-transition" data-en="Submit Quote Request" data-vi="Gửi yêu cầu báo giá">Submit Quote Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Job Application Modal -->
+    <div id="jobModal" class="modal">
+        <div class="bg-card rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto mx-4">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <h2 class="text-3xl font-bold text-foreground" data-en="Apply for Position" data-vi="Ứng tuyển vị trí">Apply for Position</h2>
+                    <button onclick="closeModal('jobModal')" class="w-10 h-10 bg-muted rounded-full flex items-center justify-center hover:bg-muted/80 smooth-transition">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="bg-secondary p-4 rounded-lg mb-6">
+                    <h3 id="jobPosition" class="font-semibold text-foreground">Position Title</h3<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TPC Chemicals - Xuất Nhập Khẩu Hóa Chất Chuyên Nghiệp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["Inter", "sans-serif"],
+                }
+            },
+        }
+    };
+    </script>
+    <style>
+        :root {
+            --background: hsl(0 0% 100%);
+            --foreground: hsl(222 84% 20%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(222 84% 20%);
+            --primary: hsl(222 84% 20%);
+            --primary-foreground: hsl(0 0% 98%);
+            --secondary: hsl(210 40% 96%);
+            --secondary-foreground: hsl(222 84% 20%);
+            --muted: hsl(210 40% 96%);
+            --muted-foreground: hsl(215 16% 47%);
+            --accent: hsl(0 84% 60%);
+            --accent-foreground: hsl(0 0% 98%);
+            --destructive: hsl(0 84% 60%);
+            --destructive-foreground: hsl(0 0% 98%);
+            --border: hsl(214 32% 91%);
+            --input: hsl(214 32% 91%);
+            --ring: hsl(222 84% 20%);
+            --radius: 0.5rem;
+        }
+        
+        .dark {
+            --background: hsl(222 84% 4%);
+            --foreground: hsl(0 0% 95%);
+            --card: hsl(222 84% 6%);
+            --card-foreground: hsl(0 0% 95%);
+            --primary: hsl(0 84% 60%);
+            --primary-foreground: hsl(0 0% 98%);
+            --secondary: hsl(222 84% 12%);
+            --secondary-foreground: hsl(0 0% 95%);
+            --muted: hsl(222 84% 12%);
+            --muted-foreground: hsl(215 16% 65%);
+            --accent: hsl(51 91% 50%);
+            --accent-foreground: hsl(222 84% 4%);
+            --destructive: hsl(0 84% 60%);
+            --destructive-foreground: hsl(0 0% 98%);
+            --border: hsl(222 84% 12%);
+            --input: hsl(222 84% 12%);
+            --ring: hsl(0 84% 60%);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, hsl(222 84% 20%) 0%, hsl(222 84% 30%) 50%, hsl(0 84% 60%) 100%);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-in-left {
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .language-dropdown {
+            transition: all 0.3s ease;
+        }
+
+        .product-card {
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="smooth-scroll bg-background text-foreground">
+
+    <!-- Navigation -->
+    <!-- @COMPONENT: Navigation [responsive navigation with language switcher] -->
+    <nav class="bg-background border-b border-border sticky top-0 z-50 backdrop-blur-sm bg-opacity-95">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <img src="attached_assets/Logo-1372x800_1756363560174.png" alt="TPC Chemicals Logo" class="h-10 w-auto">
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="text-foreground hover:text-accent px-3 py-2 text-sm font-medium transition-colors">Trang chủ</a>
+                        <a href="#about" class="text-muted-foreground hover:text-accent px-3 py-2 text-sm font-medium transition-colors">Giới thiệu</a>
+                        <a href="#products" class="text-muted-foreground hover:text-accent px-3 py-2 text-sm font-medium transition-colors">Sản phẩm</a>
+                        <a href="#services" class="text-muted-foreground hover:text-accent px-3 py-2 text-sm font-medium transition-colors">Dịch vụ</a>
+                        <a href="#careers" class="text-muted-foreground hover:text-accent px-3 py-2 text-sm font-medium transition-colors">Tuyển dụng</a>
+                        <a href="#contact" class="text-muted-foreground hover:text-accent px-3 py-2 text-sm font-medium transition-colors">Liên hệ</a>
+                    </div>
+                </div>
+
+                <!-- Language Switcher -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <div class="relative">
+                        <button class="language-dropdown flex items-center space-x-2 text-sm font-medium text-muted-foreground hover:text-foreground" onclick="toggleLanguageDropdown()">
+                            <i class="fas fa-globe"></i>
+                            <span>VI</span>
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div id="languageDropdown" class="absolute right-0 mt-2 w-32 bg-card border border-border rounded-md shadow-lg hidden">
+                            <a href="#" class="block px-4 py-2 text-sm text-foreground hover:bg-muted" onclick="changeLanguage('vi')">
+                                <i class="fas fa-flag mr-2"></i>Tiếng Việt
+                            </a>
+                            <a href="#" class="block px-4 py-2 text-sm text-foreground hover:bg-muted" onclick="changeLanguage('en')">
+                                <i class="fas fa-flag mr-2"></i>English
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button class="text-muted-foreground hover:text-foreground focus:outline-none" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobileMenu" class="mobile-menu md:hidden fixed top-0 left-0 w-64 h-full bg-card border-r border-border z-50">
+            <div class="p-4">
+                <div class="flex justify-between items-center mb-8">
+                    <img src="attached_assets/Logo-1372x800_1756363560174.png" alt="TPC Chemicals Logo" class="h-8 w-auto">
+                    <button onclick="toggleMobileMenu()" class="text-muted-foreground hover:text-foreground">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <nav class="space-y-4">
+                    <a href="#home" class="block text-foreground hover:text-accent py-2 text-sm font-medium" onclick="toggleMobileMenu()">Trang chủ</a>
+                    <a href="#about" class="block text-muted-foreground hover:text-accent py-2 text-sm font-medium" onclick="toggleMobileMenu()">Giới thiệu</a>
+                    <a href="#products" class="block text-muted-foreground hover:text-accent py-2 text-sm font-medium" onclick="toggleMobileMenu()">Sản phẩm</a>
+                    <a href="#services" class="block text-muted-foreground hover:text-accent py-2 text-sm font-medium" onclick="toggleMobileMenu()">Dịch vụ</a>
+                    <a href="#careers" class="block text-muted-foreground hover:text-accent py-2 text-sm font-medium" onclick="toggleMobileMenu()">Tuyển dụng</a>
+                    <a href="#contact" class="block text-muted-foreground hover:text-accent py-2 text-sm font-medium" onclick="toggleMobileMenu()">Liên hệ</a>
+                </nav>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: Navigation -->
+
+    <!-- Hero Section -->
+    <!-- @COMPONENT: HeroSection [main landing area with CTA] -->
+    <section id="home" class="hero-gradient text-primary-foreground relative overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-20"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+            <div class="text-center fade-in">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                    Giải pháp <span class="text-yellow-400">hóa chất</span><br>
+                    chuyên nghiệp toàn cầu
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto text-gray-200">
+                    Đối tác tin cậy trong xuất nhập khẩu và phân phối hóa chất công nghiệp với hơn 15 năm kinh nghiệm
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="bg-accent hover:bg-accent/90 text-accent-foreground px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 transform hover:scale-105" onclick="scrollToSection('products')">
+                        <i class="fas fa-flask mr-2"></i>Khám phá sản phẩm
+                    </button>
+                    <button class="border-2 border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300" onclick="openQuoteModal()">
+                        <i class="fas fa-quote-left mr-2"></i>Yêu cầu báo giá
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating elements -->
+        <div class="absolute top-20 left-10 w-20 h-20 bg-yellow-400 rounded-full opacity-20 animate-pulse"></div>
+        <div class="absolute bottom-20 right-10 w-16 h-16 bg-cyan-400 rounded-full opacity-20 animate-pulse"></div>
+        <div class="absolute top-1/2 right-20 w-12 h-12 bg-red-400 rounded-full opacity-20 animate-pulse"></div>
+    </section>
+    <!-- @END_COMPONENT: HeroSection -->
+
+    <!-- Stats Section -->
+    <!-- @COMPONENT: StatsSection [company statistics and achievements] -->
+    <section class="bg-muted py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="fade-in">
+                    <div class="text-4xl font-bold text-primary mb-2" data-count="15">0</div>
+                    <div class="text-muted-foreground">Năm kinh nghiệm</div>
+                </div>
+                <div class="fade-in">
+                    <div class="text-4xl font-bold text-accent mb-2" data-count="500">0</div>
+                    <div class="text-muted-foreground">Sản phẩm hóa chất</div>
+                </div>
+                <div class="fade-in">
+                    <div class="text-4xl font-bold text-cyan-500 mb-2" data-count="50">0</div>
+                    <div class="text-muted-foreground">Quốc gia xuất khẩu</div>
+                </div>
+                <div class="fade-in">
+                    <div class="text-4xl font-bold text-yellow-500 mb-2" data-count="1000">0</div>
+                    <div class="text-muted-foreground">Khách hàng tin tưởng</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: StatsSection -->
+
+    <!-- About Section -->
+    <!-- @COMPONENT: AboutSection [company introduction and values] -->
+    <section id="about" class="py-20 bg-background">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">Về TPC Chemicals</h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Chúng tôi là đối tác hàng đầu trong lĩnh vực xuất nhập khẩu và phân phối hóa chất công nghiệp
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                <div class="slide-in-left">
+                    <!-- Professional chemical laboratory image -->
+                    <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Chemical laboratory with advanced equipment" class="rounded-lg shadow-lg w-full" />
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-foreground mb-6">Cam kết chất lượng và an toàn</h3>
+                    <p class="text-muted-foreground mb-6 leading-relaxed">
+                        Với hơn 15 năm kinh nghiệm trong ngành hóa chất, TPC Chemicals đã xây dựng được mạng lưới đối tác rộng khắp và danh tiếng vững chắc trên thị trường quốc tế.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-accent text-xl"></i>
+                            <span class="text-foreground">Chứng nhận ISO 9001:2015 về quản lý chất lượng</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-accent text-xl"></i>
+                            <span class="text-foreground">Tuân thủ nghiêm ngặt các tiêu chuẩn an toàn quốc tế</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-accent text-xl"></i>
+                            <span class="text-foreground">Đội ngũ chuyên gia giàu kinh nghiệm</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Values Grid -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-6 bg-card rounded-lg border border-border">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-primary-foreground text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold text-foreground mb-3">An toàn tuyệt đối</h4>
+                    <p class="text-muted-foreground">Tuân thủ nghiêm ngặt các quy định về an toàn và bảo vệ môi trường</p>
+                </div>
+                <div class="text-center p-6 bg-card rounded-lg border border-border">
+                    <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-globe text-accent-foreground text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold text-foreground mb-3">Tầm nhìn toàn cầu</h4>
+                    <p class="text-muted-foreground">Mạng lưới đối tác và khách hàng trải dài khắp 50 quốc gia</p>
+                </div>
+                <div class="text-center p-6 bg-card rounded-lg border border-border">
+                    <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-award text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold text-foreground mb-3">Chất lượng hàng đầu</h4>
+                    <p class="text-muted-foreground">Cam kết cung cấp sản phẩm chất lượng cao với giá cạnh tranh</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: AboutSection -->
+
+    <!-- Products Section -->
+    <!-- @COMPONENT: ProductsSection [product catalog with filtering] -->
+    <section id="products" class="py-20 bg-muted">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">Sản phẩm hóa chất</h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Hơn 500 loại hóa chất công nghiệp chất lượng cao phục vụ đa dạng ngành công nghiệp
+                </p>
+            </div>
+
+            <!-- Product Filter -->
+            <div class="mb-12">
+                <div class="flex flex-wrap justify-center gap-2 mb-8">
+                    <button class="filter-btn active bg-primary text-primary-foreground px-4 py-2 rounded-full text-sm font-medium transition-all duration-300" onclick="filterProducts('all')">Tất cả</button>
+                    <!-- @MAP: alphabet letters A-Z for filtering -->
+                    <button class="filter-btn bg-card text-foreground border border-border hover:bg-primary hover:text-primary-foreground px-4 py-2 rounded-full text-sm font-medium transition-all duration-300" onclick="filterProducts('A')">A</button>
+                    <button class="filter-btn bg-card text-foreground border border-border hover:bg-primary hover:text-primary-foreground px-4 py-2 rounded-full text-sm font-medium transition-all duration-300" onclick="filterProducts('B')">B</button>
+                    <button class="filter-btn bg-card text-foreground border border-border hover:bg-primary hover:text-primary-foreground px-4 py-2 rounded-full text-sm font-medium transition-all duration-300" onclick="filterProducts('C')">C</button>
+                    <button class="filter-btn bg-card text-foreground border border-border hover:bg-primary hover:text-primary-foreground px-4 py-2 rounded-full text-sm font-medium transition-all duration-300" onclick="filterProducts('D')">D</button>
+                    <button class="filter-btn bg-card text-foreground border border-border hover:bg-primary hover:text-primary-foreground px-4 py-2 rounded-full text-sm font-medium transition-all duration-300" onclick="filterProducts('E')">E</button>
+                    <button class="filter-btn bg-card text-foreground border border-border hover:bg-primary hover:text-primary-foreground px-4 py-2 rounded-full text-sm font-medium transition-all duration-300" onclick="filterProducts('F')">F</button>
+                    <!-- @END_MAP -->
+                </div>
+            </div>
+
+            <!-- Product Categories -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <!-- Industrial Chemicals -->
+                <div class="product-card bg-card border border-border rounded-lg overflow-hidden shadow-lg cursor-pointer" onclick="openProductDetails('industrial')">
+                    <!-- Industrial chemical manufacturing facility -->
+                    <img src="https://pixabay.com/get/g52d902c63a94c548924b74181e84f560e9a4d3ac04fd95c35986396da614b7514e59941efb15c4cc2ab450e4de61921a_1280.jpg" alt="Industrial chemical manufacturing facility" class="w-full h-48 object-cover" />
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-foreground mb-3">Hóa chất công nghiệp</h3>
+                        <p class="text-muted-foreground mb-4">Axit, bazơ, dung môi và các hợp chất công nghiệp chuyên dụng</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-muted-foreground">150+ sản phẩm</span>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded text-sm font-medium hover:bg-primary/90 transition-colors" onclick="event.stopPropagation(); openQuoteModal('industrial')">
+                                <i class="fas fa-quote-left mr-1"></i>Báo giá
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Food Additives -->
+                <div class="product-card bg-card border border-border rounded-lg overflow-hidden shadow-lg cursor-pointer" onclick="openProductDetails('food')">
+                    <!-- Food processing laboratory with additives -->
+                    <img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" alt="Food processing laboratory with additives" class="w-full h-48 object-cover" />
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-foreground mb-3">Phụ gia thực phẩm</h3>
+                        <p class="text-muted-foreground mb-4">Chất bảo quản, chất tạo màu, chất tạo ngọt và enzyme thực phẩm</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-muted-foreground">80+ sản phẩm</span>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded text-sm font-medium hover:bg-primary/90 transition-colors" onclick="event.stopPropagation(); openQuoteModal('food')">
+                                <i class="fas fa-quote-left mr-1"></i>Báo giá
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pharmaceutical -->
+                <div class="product-card bg-card border border-border rounded-lg overflow-hidden shadow-lg cursor-pointer" onclick="openProductDetails('pharma')">
+                    <!-- Pharmaceutical laboratory with chemical compounds -->
+                    <img src="https://pixabay.com/get/gd7ac8fedeea530591f7579fc5307d45e68440b224f9442ad97f3811aa3bbbe50bcfe6adb00738c754064dce740930a57aac5a743315168234407f5449107cae8_1280.jpg" alt="Pharmaceutical laboratory with chemical compounds" class="w-full h-48 object-cover" />
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-foreground mb-3">Dược phẩm</h3>
+                        <p class="text-muted-foreground mb-4">API, tá dược và nguyên liệu dược phẩm chất lượng cao</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-muted-foreground">120+ sản phẩm</span>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded text-sm font-medium hover:bg-primary/90 transition-colors" onclick="event.stopPropagation(); openQuoteModal('pharma')">
+                                <i class="fas fa-quote-left mr-1"></i>Báo giá
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cosmetics -->
+                <div class="product-card bg-card border border-border rounded-lg overflow-hidden shadow-lg cursor-pointer" onclick="openProductDetails('cosmetics')">
+                    <!-- Cosmetic ingredients and formulation lab -->
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" alt="Cosmetic ingredients and formulation lab" class="w-full h-48 object-cover" />
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-foreground mb-3">Mỹ phẩm</h3>
+                        <p class="text-muted-foreground mb-4">Nguyên liệu mỹ phẩm, chất hoạt động và phụ gia chuyên dụng</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-muted-foreground">90+ sản phẩm</span>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded text-sm font-medium hover:bg-primary/90 transition-colors" onclick="event.stopPropagation(); openQuoteModal('cosmetics')">
+                                <i class="fas fa-quote-left mr-1"></i>Báo giá
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agricultural -->
+                <div class="product-card bg-card border border-border rounded-lg overflow-hidden shadow-lg cursor-pointer" onclick="openProductDetails('agricultural')">
+                    <!-- Agricultural chemical application in modern farming -->
+                    <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" alt="Agricultural chemical application in modern farming" class="w-full h-48 object-cover" />
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-foreground mb-3">Nông nghiệp</h3>
+                        <p class="text-muted-foreground mb-4">Thuốc bảo vệ thực vật, phân bón và chất kích thích sinh trưởng</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-muted-foreground">70+ sản phẩm</span>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded text-sm font-medium hover:bg-primary/90 transition-colors" onclick="event.stopPropagation(); openQuoteModal('agricultural')">
+                                <i class="fas fa-quote-left mr-1"></i>Báo giá
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specialty Chemicals -->
+                <div class="product-card bg-card border border-border rounded-lg overflow-hidden shadow-lg cursor-pointer" onclick="openProductDetails('specialty')">
+                    <!-- Advanced specialty chemical research laboratory -->
+                    <img src="https://images.unsplash.com/photo-1532187643603-ba119ca4109e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" alt="Advanced specialty chemical research laboratory" class="w-full h-48 object-cover" />
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-foreground mb-3">Hóa chất đặc biệt</h3>
+                        <p class="text-muted-foreground mb-4">Hợp chất chuyên dụng, chất xúc tác và hóa chất hiệu suất cao</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-muted-foreground">60+ sản phẩm</span>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded text-sm font-medium hover:bg-primary/90 transition-colors" onclick="event.stopPropagation(); openQuoteModal('specialty')">
+                                <i class="fas fa-quote-left mr-1"></i>Báo giá
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button class="bg-accent text-accent-foreground px-8 py-3 rounded-lg font-semibold hover:bg-accent/90 transition-colors">
+                    <i class="fas fa-search mr-2"></i>Xem tất cả sản phẩm
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: ProductsSection -->
+
+    <!-- Services Section -->
+    <!-- @COMPONENT: ServicesSection [company services and capabilities] -->
+    <section id="services" class="py-20 bg-background">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">Dịch vụ của chúng tôi</h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Giải pháp toàn diện từ tư vấn, xuất nhập khẩu đến hỗ trợ kỹ thuật
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Import/Export -->
+                <div class="bg-card border border-border rounded-lg p-8 text-center hover:shadow-lg transition-shadow">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-ship text-primary-foreground text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-foreground mb-4">Xuất nhập khẩu</h3>
+                    <p class="text-muted-foreground leading-relaxed">
+                        Dịch vụ xuất nhập khẩu hóa chất chuyên nghiệp với quy trình đảm bảo an toàn và hiệu quả
+                    </p>
+                </div>
+
+                <!-- Logistics -->
+                <div class="bg-card border border-border rounded-lg p-8 text-center hover:shadow-lg transition-shadow">
+                    <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-truck text-accent-foreground text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-foreground mb-4">Logistics</h3>
+                    <p class="text-muted-foreground leading-relaxed">
+                        Hệ thống vận chuyển và lưu kho chuyên dụng cho hóa chất với tiêu chuẩn an toàn cao
+                    </p>
+                </div>
+
+                <!-- Technical Support -->
+                <div class="bg-card border border-border rounded-lg p-8 text-center hover:shadow-lg transition-shadow">
+                    <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-cogs text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-foreground mb-4">Hỗ trợ kỹ thuật</h3>
+                    <p class="text-muted-foreground leading-relaxed">
+                        Tư vấn kỹ thuật chuyên sâu và hỗ trợ ứng dụng sản phẩm từ đội ngũ chuyên gia
+                    </p>
+                </div>
+
+                <!-- Quality Assurance -->
+                <div class="bg-card border border-border rounded-lg p-8 text-center hover:shadow-lg transition-shadow">
+                    <div class="w-16 h-16 bg-cyan-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-certificate text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-foreground mb-4">Đảm bảo chất lượng</h3>
+                    <p class="text-muted-foreground leading-relaxed">
+                        Kiểm tra chất lượng nghiêm ngặt và cung cấp chứng nhận COA cho mọi sản phẩm
+                    </p>
+                </div>
+
+                <!-- Custom Solutions -->
+                <div class="bg-card border border-border rounded-lg p-8 text-center hover:shadow-lg transition-shadow">
+                    <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-lightbulb text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-foreground mb-4">Giải pháp tùy chỉnh</h3>
+                    <p class="text-muted-foreground leading-relaxed">
+                        Phát triển và cung cấp giải pháp hóa chất tùy chỉnh theo yêu cầu cụ thể
+                    </p>
+                </div>
+
+                <!-- Market Intelligence -->
+                <div class="bg-card border border-border rounded-lg p-8 text-center hover:shadow-lg transition-shadow">
+                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-chart-line text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-foreground mb-4">Phân tích thị trường</h3>
+                    <p class="text-muted-foreground leading-relaxed">
+                        Cung cấp thông tin thị trường và xu hướng giá để hỗ trợ quyết định kinh doanh
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: ServicesSection -->
+
+    <!-- Careers Section -->
+    <!-- @COMPONENT: CareersSection [job opportunities and company culture] -->
+    <section id="careers" class="py-20 bg-muted">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">Cơ hội nghề nghiệp</h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Gia nhập đội ngũ chuyên gia hóa chất hàng đầu và phát triển sự nghiệp cùng TPC Chemicals
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                <div>
+                    <h3 class="text-2xl font-bold text-foreground mb-6">Tại sao chọn TPC Chemicals?</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-4">
+                            <i class="fas fa-graduation-cap text-accent text-xl mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-foreground mb-2">Phát triển chuyên môn</h4>
+                                <p class="text-muted-foreground">Chương trình đào tạo liên tục và cơ hội học hỏi từ các chuyên gia hàng đầu</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <i class="fas fa-users text-accent text-xl mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-foreground mb-2">Môi trường làm việc</h4>
+                                <p class="text-muted-foreground">Văn hóa doanh nghiệp tích cực, đội ngũ đồng nghiệp thân thiện và hỗ trợ</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <i class="fas fa-chart-line text-accent text-xl mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-foreground mb-2">Thăng tiến rõ ràng</h4>
+                                <p class="text-muted-foreground">Lộ trình sự nghiệp minh bạch với nhiều cơ hội thăng tiến và phát triển</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <!-- Modern office environment with chemical industry professionals -->
+                    <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Modern office environment with chemical industry professionals" class="rounded-lg shadow-lg w-full" />
+                </div>
+            </div>
+
+            <!-- Job Openings -->
+            <div class="bg-card rounded-lg border border-border p-8">
+                <h3 class="text-2xl font-bold text-foreground mb-8 text-center">Vị trí đang tuyển dụng</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- @MAP: job openings list -->
+                    <div class="border border-border rounded-lg p-6 hover:shadow-md transition-shadow">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h4 class="text-lg font-semibold text-foreground">Chuyên viên Xuất nhập khẩu</h4>
+                                <p class="text-muted-foreground">Phòng Thương mại</p>
+                            </div>
+                            <span class="bg-accent text-accent-foreground px-3 py-1 rounded-full text-sm">Full-time</span>
+                        </div>
+                        <p class="text-muted-foreground mb-4">
+                            Xử lý các thủ tục xuất nhập khẩu hóa chất, liên hệ với khách hàng và đối tác quốc tế
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-muted-foreground">
+                                <i class="fas fa-map-marker-alt mr-1"></i>TP. Hồ Chí Minh
+                            </span>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded text-sm font-medium hover:bg-primary/90 transition-colors" onclick="openJobApplication('export-specialist')">
+                                Ứng tuyển
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="border border-border rounded-lg p-6 hover:shadow-md transition-shadow">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h4 class="text-lg font-semibold text-foreground">Kỹ sư Hóa học</h4>
+                                <p class="text-muted-foreground">Phòng Kỹ thuật</p>
+                            </div>
+                            <span class="bg-accent text-accent-foreground px-3 py-1 rounded-full text-sm">Full-time</span>
+                        </div>
+                        <p class="text-muted-foreground mb-4">
+                            Hỗ trợ kỹ thuật khách hàng, phát triển ứng dụng sản phẩm và giải pháp hóa chất
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-muted-foreground">
+                                <i class="fas fa-map-marker-alt mr-1"></i>TP. Hồ Chí Minh
+                            </span>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded text-sm font-medium hover:bg-primary/90 transition-colors" onclick="openJobApplication('chemical-engineer')">
+                                Ứng tuyển
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="border border-border rounded-lg p-6 hover:shadow-md transition-shadow">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h4 class="text-lg font-semibold text-foreground">Nhân viên Kinh doanh</h4>
+                                <p class="text-muted-foreground">Phòng Kinh doanh</p>
+                            </div>
+                            <span class="bg-yellow-500 text-white px-3 py-1 rounded-full text-sm">Part-time</span>
+                        </div>
+                        <p class="text-muted-foreground mb-4">
+                            Phát triển khách hàng mới, chăm sóc khách hàng hiện tại và thực hiện kế hoạch bán hàng
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-muted-foreground">
+                                <i class="fas fa-map-marker-alt mr-1"></i>Hà Nội
+                            </span>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded text-sm font-medium hover:bg-primary/90 transition-colors" onclick="openJobApplication('sales-executive')">
+                                Ứng tuyển
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="border border-border rounded-lg p-6 hover:shadow-md transition-shadow">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h4 class="text-lg font-semibold text-foreground">Quản lý Chất lượng</h4>
+                                <p class="text-muted-foreground">Phòng QA/QC</p>
+                            </div>
+                            <span class="bg-accent text-accent-foreground px-3 py-1 rounded-full text-sm">Full-time</span>
+                        </div>
+                        <p class="text-muted-foreground mb-4">
+                            Kiểm soát chất lượng sản phẩm, xây dựng quy trình QA/QC và đảm bảo tuân thủ tiêu chuẩn
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-muted-foreground">
+                                <i class="fas fa-map-marker-alt mr-1"></i>TP. Hồ Chí Minh
+                            </span>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded text-sm font-medium hover:bg-primary/90 transition-colors" onclick="openJobApplication('quality-manager')">
+                                Ứng tuyển
+                            </button>
+                        </div>
+                    </div>
+                    <!-- @END_MAP -->
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: CareersSection -->
+
+    <!-- Contact Section -->
+    <!-- @COMPONENT: ContactSection [contact information and form] -->
+    <section id="contact" class="py-20 bg-background">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">Liên hệ với chúng tôi</h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Hãy để chúng tôi hỗ trợ bạn tìm ra giải pháp hóa chất tối ưu cho doanh nghiệp
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Information -->
+                <div>
+                    <h3 class="text-2xl font-bold text-foreground mb-8">Thông tin liên hệ</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <i class="fas fa-map-marker-alt text-accent text-xl mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-foreground mb-2">Địa chỉ văn phòng</h4>
+                                <p class="text-muted-foreground">
+                                    Tầng 15, Tòa nhà Sky Center<br>
+                                    5B Phổ Quang, Phường 2, Quận Tân Bình<br>
+                                    TP. Hồ Chí Minh, Việt Nam
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <i class="fas fa-phone text-accent text-xl mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-foreground mb-2">Điện thoại</h4>
+                                <p class="text-muted-foreground">
+                                    Hotline: +84 28 3844 5678<br>
+                                    Fax: +84 28 3844 5679
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <i class="fas fa-envelope text-accent text-xl mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-foreground mb-2">Email</h4>
+                                <p class="text-muted-foreground">
+                                    info@tpcchemicals.com<br>
+                                    sales@tpcchemicals.com
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <i class="fas fa-clock text-accent text-xl mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-foreground mb-2">Giờ làm việc</h4>
+                                <p class="text-muted-foreground">
+                                    Thứ 2 - Thứ 6: 8:00 - 17:30<br>
+                                    Thứ 7: 8:00 - 12:00
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Media -->
+                    <div class="mt-8">
+                        <h4 class="font-semibold text-foreground mb-4">Kết nối với chúng tôi</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-primary-foreground hover:bg-primary/90 transition-colors">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-accent rounded-full flex items-center justify-center text-accent-foreground hover:bg-accent/90 transition-colors">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center text-white hover:bg-yellow-600 transition-colors">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-cyan-500 rounded-full flex items-center justify-center text-white hover:bg-cyan-600 transition-colors">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="bg-card border border-border rounded-lg p-8">
+                    <h3 class="text-xl font-semibold text-foreground mb-6">Gửi yêu cầu</h3>
+                    <form class="space-y-6" onsubmit="submitContactForm(event)">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-foreground mb-2">Họ và tên *</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors bg-background text-foreground" placeholder="Nhập họ và tên">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-foreground mb-2">Công ty</label>
+                                <input type="text" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors bg-background text-foreground" placeholder="Tên công ty">
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-foreground mb-2">Email *</label>
+                                <input type="email" required class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors bg-background text-foreground" placeholder="email@example.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-foreground mb-2">Điện thoại</label>
+                                <input type="tel" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors bg-background text-foreground" placeholder="+84 xxx xxx xxx">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-foreground mb-2">Loại yêu cầu</label>
+                            <select class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors bg-background text-foreground">
+                                <option>Yêu cầu báo giá</option>
+                                <option>Tư vấn kỹ thuật</option>
+                                <option>Hỗ trợ sản phẩm</option>
+                                <option>Hợp tác kinh doanh</option>
+                                <option>Khác</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-foreground mb-2">Nội dung *</label>
+                            <textarea required rows="4" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors bg-background text-foreground" placeholder="Mô tả chi tiết yêu cầu của bạn..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary text-primary-foreground py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors">
+                            <i class="fas fa-paper-plane mr-2"></i>Gửi yêu cầu
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: ContactSection -->
+
+    <!-- Footer -->
+    <!-- @COMPONENT: Footer [site footer with links and information] -->
+    <footer class="bg-primary text-primary-foreground py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <img src="attached_assets/Logo-1372x800_1756363560174.png" alt="TPC Chemicals Logo" class="h-12 w-auto mb-4 brightness-0 invert">
+                    <p class="text-gray-300 mb-4">
+                        Đối tác tin cậy trong lĩnh vực xuất nhập khẩu và phân phối hóa chất công nghiệp tại Việt Nam và khu vực.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Liên kết nhanh</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="text-gray-300 hover:text-white transition-colors">Giới thiệu</a></li>
+                        <li><a href="#products" class="text-gray-300 hover:text-white transition-colors">Sản phẩm</a></li>
+                        <li><a href="#services" class="text-gray-300 hover:text-white transition-colors">Dịch vụ</a></li>
+                        <li><a href="#careers" class="text-gray-300 hover:text-white transition-colors">Tuyển dụng</a></li>
+                        <li><a href="#contact" class="text-gray-300 hover:text-white transition-colors">Liên hệ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Products -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Sản phẩm</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Hóa chất công nghiệp</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Phụ gia thực phẩm</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Dược phẩm</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Mỹ phẩm</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Nông nghiệp</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Liên hệ</h4>
+                    <div class="space-y-2 text-gray-300">
+                        <p><i class="fas fa-map-marker-alt mr-2"></i>Tầng 15, Sky Center, 5B Phổ Quang, Q. Tân Bình, TP.HCM</p>
+                        <p><i class="fas fa-phone mr-2"></i>+84 28 3844 5678</p>
+                        <p><i class="fas fa-envelope mr-2"></i>info@tpcchemicals.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-600 mt-8 pt-8 text-center text-gray-300">
+                <p>&copy; 2024 TPC Chemicals. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <!-- Quote Modal -->
+    <!-- @COMPONENT: QuoteModal [product quote request form] -->
+    <div id="quoteModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-card border border-border rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-border">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-semibold text-foreground">Yêu cầu báo giá</h3>
+                    <button onclick="closeQuoteModal()" class="text-muted-foreground hover:text-foreground">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-6">
+                <form class="space-y-6" onsubmit="submitQuoteRequest(event)">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-foreground mb-2">Họ và tên *</label>
+                            <input type="text" required class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors bg-background text-foreground" placeholder="Nhập họ và tên">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-foreground mb-2">Công ty *</label>
+                            <input type="text" required class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors bg-background text-foreground" placeholder="Tên công ty">
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-foreground mb-2">Email *</label>
+                            <input type="email" required class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors bg-background text-foreground" placeholder="email@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-foreground mb-2">Điện thoại *</label>
+                            <input type="tel" required class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors bg-background text-foreground" placeholder="+84 xxx xxx xxx">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-foreground mb-2">Danh mục sản phẩm *</label>
+                        <select id="productCategory" required class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors bg-background text-foreground">
+                            <option value="">Chọn danh mục</option>
+                            <option value="industrial">Hóa chất công nghiệp</option>
+                            <option value="food">Phụ gia thực phẩm</option>
+                            <option value="pharma">Dược phẩm</option>
+                            <option value="cosmetics">Mỹ phẩm</option>
+                            <option value="agricultural">Nông nghiệp</option>
+                            <option value="specialty">Hóa chất đặc biệt</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-foreground mb-2">Tên sản phẩm cụ thể</label>
+                        <input type="text" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors bg-background text-foreground" placeholder="VD: Sodium Chloride, Citric Acid...">
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-foreground mb-2">Số lượng yêu cầu</label>
+                            <input type="text" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors bg-background text-foreground" placeholder="VD: 1000 kg, 5 tấn...">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-foreground mb-2">Thời gian giao hàng</label>
+                            <select class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors bg-background text-foreground">
+                                <option>Càng sớm càng tốt</option>
+                                <option>Trong 1 tuần</option>
+                                <option>Trong 2 tuần</option>
+                                <option>Trong 1 tháng</option>
+                                <option>Linh hoạt</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-foreground mb-2">Yêu cầu đặc biệt</label>
+                        <textarea rows="4" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors bg-background text-foreground" placeholder="Mô tả các yêu cầu về chất lượng, bao bì, vận chuyển..."></textarea>
+                    </div>
+                    <div class="flex justify-end space-x-4">
+                        <button type="button" onclick="closeQuoteModal()" class="px-6 py-3 border border-border rounded-lg text-foreground hover:bg-muted transition-colors">
+                            Hủy
+                        </button>
+                        <button type="submit" class="px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-colors">
+                            <i class="fas fa-paper-plane mr-2"></i>Gửi yêu cầu
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: QuoteModal -->
+
+    <!-- Product Details Modal -->
+    <!-- @COMPONENT: ProductDetailsModal [detailed product information] -->
+    <div id="productModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-card border border-border rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-border">
+                <div class="flex justify-between items-center">
+                    <h3 id="productModalTitle" class="text-xl font-semibold text-foreground">Chi tiết sản phẩm</h3>
+                    <button onclick="closeProductModal()" class="text-muted-foreground hover:text-foreground">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="productModalContent" class="p-6">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: ProductDetailsModal -->
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('open');
+        }
+
+        // Language dropdown toggle
+        function toggleLanguageDropdown() {
+            const dropdown = document.getElementById('languageDropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        // Change language
+        function changeLanguage(lang) {
+            // TODO: Implement language switching logic
+            console.log('Switching to language:', lang);
+            toggleLanguageDropdown();
+        }
+
+        // Smooth scroll to section
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Open quote modal
+        function openQuoteModal(category = '') {
+            const modal = document.getElementById('quoteModal');
+            const categorySelect = document.getElementById('productCategory');
+            if (category) {
+                categorySelect.value = category;
+            }
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close quote modal
+        function closeQuoteModal() {
+            const modal = document.getElementById('quoteModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Open product details modal
+        function openProductDetails(category) {
+            const modal = document.getElementById('productModal');
+            const title = document.getElementById('productModalTitle');
+            const content = document.getElementById('productModalContent');
+            
+            // Set title based on category
+            const titles = {
+                'industrial': 'Hóa chất công nghiệp',
+                'food': 'Phụ gia thực phẩm',
+                'pharma': 'Dược phẩm',
+                'cosmetics': 'Mỹ phẩm',
+                'agricultural': 'Nông nghiệp',
+                'specialty': 'Hóa chất đặc biệt'
+            };
+            
+            title.textContent = titles[category] || 'Chi tiết sản phẩm';
+            
+            // TODO: Load dynamic content based on category
+            content.innerHTML = `
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1532187643603-ba119ca4109e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" alt="Product category" class="w-full rounded-lg mb-4">
+                        <div class="space-y-2">
+                            <div class="bg-muted p-3 rounded">
+                                <strong>Mã sản phẩm:</strong> TPC-${category.toUpperCase()}-001
+                            </div>
+                            <div class="bg-muted p-3 rounded">
+                                <strong>Độ tinh khiết:</strong> ≥99.5%
+                            </div>
+                            <div class="bg-muted p-3 rounded">
+                                <strong>Xuất xứ:</strong> Đức/Trung Quốc
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4">Thông số kỹ thuật</h4>
+                        <div class="space-y-3">
+                            <div class="border-b border-border pb-2">
+                                <strong>Công thức phân tử:</strong> C₆H₈O₇
+                            </div>
+                            <div class="border-b border-border pb-2">
+                                <strong>Khối lượng phân tử:</strong> 192.12 g/mol
+                            </div>
+                            <div class="border-b border-border pb-2">
+                                <strong>Điểm nóng chảy:</strong> 153°C
+                            </div>
+                            <div class="border-b border-border pb-2">
+                                <strong>Tính tan:</strong> Tan trong nước
+                            </div>
+                        </div>
+                        <h4 class="text-lg font-semibold mt-6 mb-4">Ứng dụng</h4>
+                        <ul class="list-disc list-inside space-y-1 text-muted-foreground">
+                            <li>Công nghiệp thực phẩm và đồ uống</li>
+                            <li>Sản xuất dược phẩm</li>
+                            <li>Mỹ phẩm và chăm sóc cá nhân</li>
+                            <li>Chất tẩy rửa công nghiệp</li>
+                        </ul>
+                        <div class="mt-6">
+                            <button onclick="openQuoteModal('${category}')" class="w-full bg-primary text-primary-foreground py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors">
+                                <i class="fas fa-quote-left mr-2"></i>Yêu cầu báo giá
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close product details modal
+        function closeProductModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Filter products
+        function filterProducts(letter) {
+            // TODO: Implement product filtering logic
+            console.log('Filtering products by letter:', letter);
+            
+            // Update active filter button
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.classList.remove('active', 'bg-primary', 'text-primary-foreground');
+                btn.classList.add('bg-card', 'text-foreground', 'border', 'border-border');
+            });
+            
+            event.target.classList.add('active', 'bg-primary', 'text-primary-foreground');
+            event.target.classList.remove('bg-card', 'text-foreground', 'border', 'border-border');
+        }
+
+        // Submit contact form
+        function submitContactForm(event) {
+            event.preventDefault();
+            // TODO: Implement form submission logic
+            alert('Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi trong vòng 24 giờ.');
+        }
+
+        // Submit quote request
+        function submitQuoteRequest(event) {
+            event.preventDefault();
+            // TODO: Implement quote submission logic
+            alert('Yêu cầu báo giá đã được gửi thành công! Chúng tôi sẽ liên hệ với bạn sớm nhất.');
+            closeQuoteModal();
+        }
+
+        // Open job application
+        function openJobApplication(jobId) {
+            // TODO: Implement job application logic
+            alert('Chức năng ứng tuyển sẽ sớm được cập nhật!');
+        }
+
+        // Animate counters on scroll
+        function animateCounters() {
+            const counters = document.querySelectorAll('[data-count]');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = parseInt(counter.getAttribute('data-count'));
+                        let current = 0;
+                        const increment = target / 100;
+                        const updateCounter = () => {
+                            if (current < target) {
+                                current += increment;
+                                counter.textContent = Math.floor(current);
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                counter.textContent = target;
+                            }
+                        };
+                        updateCounter();
+                        observer.unobserve(counter);
+                    }
+                });
+            });
+            
+            counters.forEach(counter => observer.observe(counter));
+        }
+
+        // Initialize animations and interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            animateCounters();
+            
+            // Close dropdowns when clicking outside
+            document.addEventListener('click', function(event) {
+                const languageDropdown = document.getElementById('languageDropdown');
+                const languageBtn = event.target.closest('.language-dropdown');
+                
+                if (!languageBtn && !languageDropdown.contains(event.target)) {
+                    languageDropdown.classList.add('hidden');
+                }
+                
+                const mobileMenu = document.getElementById('mobileMenu');
+                const mobileBtn = event.target.closest('[onclick="toggleMobileMenu()"]');
+                
+                if (!mobileBtn && !mobileMenu.contains(event.target) && mobileMenu.classList.contains('open')) {
+                    mobileMenu.classList.remove('open');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
